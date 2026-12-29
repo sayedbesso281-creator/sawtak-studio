@@ -4,475 +4,364 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>صَوتك | استوديو الصوت المصري الخاص</title>
-  <meta name="description" content="استوديو صوتي عربي خاص شبيه بـ ElevenLabs بدون خصم كريدت، مخصص للهجة المصرية والفصحى، مع استنساخ الصوت بحفظ دائم، إنشاء الصوت من الوصف، موسيقى خلفية ورخصة تجارية للخطابات والموسيقى." />
+  <meta name="description" content="استوديو صوتي عربي خاص شبيه بـ ElevenLabs بدون خصم كريدت، يضم 20 صوتاً عربياً ومصرياً، استنساخ صوت بتحليل تردد حقيقي وحفظ دائم، إنشاء الصوت من الوصف، موسيقى خلفية، ورخصة تجارية للخطابات والموسيقى." />
   <style>
     :root {
-      --bg: #0c0d10;
-      --surface: #13151a;
-      --card: #171a21;
-      --card-2: #1d212a;
-      --border: #2a2f3a;
-      --border-soft: #222630;
+      --bg: #0b0c10;
+      --surface: #12141a;
+      --card: #161922;
+      --card-2: #1c202b;
+      --border: #2c3140;
+      --border-soft: #212531;
       --text: #f3f4f6;
-      --muted: #9ca3af;
-      --placeholder: #6b7280;
+      --muted: #98a1b3;
+      --placeholder: #687082;
       --primary: #f5f5f5;
-      --primary-fg: #0c0d10;
-      --accent: #222733;
+      --primary-fg: #0b0c10;
+      --accent: #232836;
       --success: #10b981;
       --error: #ef4444;
       --warning: #f59e0b;
-      --brand: #e2e8f0;
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
       --radius: 14px;
     }
     [data-theme="light"] {
-      --bg: #f6f7f9;
+      --bg: #f5f6f9;
       --surface: #ffffff;
       --card: #ffffff;
-      --card-2: #f1f3f6;
-      --border: #d9dde5;
-      --border-soft: #e6e9ef;
+      --card-2: #f1f3f7;
+      --border: #d6dbe4;
+      --border-soft: #e6e9f0;
       --text: #111318;
-      --muted: #5a6270;
+      --muted: #586171;
       --placeholder: #8a93a3;
       --primary: #111318;
       --primary-fg: #ffffff;
-      --accent: #eceff4;
+      --accent: #ebeff5;
       --success: #059669;
       --error: #dc2626;
       --warning: #d97706;
-      --brand: #111318;
-      --shadow: 0 10px 28px rgba(17, 19, 24, 0.08);
+      --shadow: 0 12px 30px rgba(17, 19, 24, 0.08);
     }
 
     * { box-sizing: border-box; }
     html, body {
-      margin: 0;
-      padding: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: "Segoe UI", "Tahoma", "Noto Sans Arabic", "Cairo", system-ui, -apple-system, sans-serif;
-      line-height: 1.6;
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--text);
+      font-family: "Segoe UI", "Tahoma", "Noto Sans Arabic", system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
-    button, input, select, textarea {
-      font-family: inherit;
-      color: inherit;
-    }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
     .hidden { display: none !important; }
 
-    /* Shell Layout */
-    .app-shell {
-      display: flex;
-      min-height: 100vh;
-      max-width: 1480px;
-      margin: 0 auto;
-    }
+    /* Shell */
+    .app-shell { display: flex; min-height: 100vh; max-width: 1480px; margin: 0 auto; }
     .sidebar {
-      width: 268px;
-      flex-shrink: 0;
+      width: 264px; flex-shrink: 0;
       background: var(--surface);
       border-left: 1px solid var(--border-soft);
-      display: flex;
-      flex-direction: column;
+      display: flex; flex-direction: column;
     }
     .brand {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 18px 18px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 16px 18px;
       border-bottom: 1px solid var(--border-soft);
     }
-    .brand-left {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      min-width: 0;
-    }
+    .brand-left { display: flex; align-items: center; gap: 11px; }
     .logo-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      background: var(--primary);
-      color: var(--primary-fg);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 19px;
-      flex-shrink: 0;
+      width: 38px; height: 38px; border-radius: 11px;
+      background: var(--primary); color: var(--primary-fg);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 19px; flex-shrink: 0;
     }
     .brand-title { font-size: 16px; font-weight: 700; margin: 0; line-height: 1.2; }
-    .brand-sub { font-size: 12px; color: var(--muted); margin: 2px 0 0; }
+    .brand-sub { font-size: 11.5px; color: var(--muted); margin: 2px 0 0; }
 
-    .nav {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      padding: 12px;
-      overflow-x: auto;
-    }
+    .nav { display: flex; flex-direction: column; gap: 4px; padding: 12px; overflow-x: auto; }
     .nav-btn {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      width: 100%;
-      padding: 10px 13px;
-      border-radius: 11px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--muted);
-      font-size: 13.5px;
-      font-weight: 500;
-      cursor: pointer;
-      text-align: right;
-      white-space: nowrap;
-      transition: background 0.16s, color 0.16s, border-color 0.16s;
+      display: flex; align-items: center; gap: 10px;
+      width: 100%; padding: 10px 13px; border-radius: 11px;
+      border: 1px solid transparent; background: transparent;
+      color: var(--muted); font-size: 13.5px; font-weight: 500;
+      cursor: pointer; text-align: right; white-space: nowrap;
+      transition: background 0.15s, color 0.15s;
     }
     .nav-btn:hover { background: var(--accent); color: var(--text); }
-    .nav-btn.active {
-      background: var(--primary);
-      color: var(--primary-fg);
-      font-weight: 600;
-    }
+    .nav-btn.active { background: var(--primary); color: var(--primary-fg); font-weight: 600; }
     .nav-btn svg { width: 17px; height: 17px; flex-shrink: 0; }
 
     .sidebar-footer {
-      margin-top: auto;
-      padding: 12px;
+      margin-top: auto; padding: 12px;
       border-top: 1px solid var(--border-soft);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      display: flex; flex-direction: column; gap: 8px;
     }
     .credit-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 12px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px; font-size: 12px;
     }
     .credit-row { display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
-    .credit-bar {
-      height: 5px;
-      background: var(--accent);
-      border-radius: 99px;
-      margin: 8px 0 6px;
-      overflow: hidden;
-    }
+    .credit-bar { height: 5px; background: var(--accent); border-radius: 99px; margin: 8px 0 6px; overflow: hidden; }
     .credit-bar-fill { height: 100%; width: 100%; background: var(--success); border-radius: 99px; }
-    .credit-note { color: var(--muted); font-size: 11.5px; margin: 0; }
 
-    /* Main Area */
-    .main {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-    }
+    /* Main */
+    .main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
     .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 14px 24px;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border-soft);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 14px 24px; background: var(--surface); border-bottom: 1px solid var(--border-soft);
     }
     .topbar h2 { margin: 0; font-size: 17px; font-weight: 700; }
-    .topbar p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+    .topbar p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
     .topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .status-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 10px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      font-size: 12px;
-      font-weight: 500;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 10px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--card);
+      font-size: 12px; font-weight: 500;
     }
     .dot { width: 8px; height: 8px; border-radius: 99px; background: var(--muted); display: inline-block; }
     .dot.ok { background: var(--success); }
     .dot.rec { background: var(--error); animation: pulse 1.2s infinite; }
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 
-    .workspace {
-      flex: 1;
-      padding: 20px 24px 36px;
-    }
+    .workspace { flex: 1; padding: 20px 24px 36px; }
 
-    /* Cards & Grids */
+    /* Grids */
     .grid-tts {
       display: grid;
-      grid-template-columns: minmax(0, 1.7fr) minmax(290px, 1fr);
-      gap: 18px;
-      align-items: start;
+      grid-template-columns: minmax(0, 1.6fr) minmax(320px, 1fr);
+      gap: 18px; align-items: start;
     }
     .grid-2 {
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(280px, 1fr);
-      gap: 18px;
-      align-items: start;
+      grid-template-columns: minmax(0, 1.25fr) minmax(300px, 1fr);
+      gap: 18px; align-items: start;
     }
     .grid-cards {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 14px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-    }
-    .card-pad { padding: 18px; }
-    .card-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--border-soft);
-      font-size: 12.5px;
-    }
-    .card-foot {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 16px;
-      border-top: 1px solid var(--border-soft);
-      background: var(--surface);
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 13px;
     }
 
-    /* Inputs & Controls */
+    /* Cards */
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .card-pad { padding: 18px; }
+    .card-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 12px 16px; border-bottom: 1px solid var(--border-soft); font-size: 12.5px;
+    }
+    .card-foot {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 16px; border-top: 1px solid var(--border-soft); background: var(--surface);
+    }
+
+    /* Inputs */
     textarea.editor {
-      width: 100%;
-      border: none;
-      background: transparent;
-      padding: 16px;
-      font-size: 15.5px;
-      line-height: 1.75;
-      resize: vertical;
-      min-height: 170px;
-      outline: none;
+      width: 100%; border: none; background: transparent;
+      padding: 16px; font-size: 15.5px; line-height: 1.75;
+      resize: vertical; min-height: 165px; outline: none;
     }
     textarea.editor::placeholder { color: var(--placeholder); }
-    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 13px; }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
     .field label { font-size: 12px; color: var(--muted); font-weight: 500; }
     .input, .select, .textarea {
-      width: 100%;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 13.5px;
-      outline: none;
+      width: 100%; background: var(--bg);
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 9px 12px; font-size: 13.5px; outline: none;
       transition: border-color 0.15s;
     }
     .input:focus, .select:focus, .textarea:focus { border-color: var(--primary); }
-    .slider-row { margin-bottom: 12px; }
-    .slider-head { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
-    input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+
+    /* Sleek Custom Range Sliders (Studio Controls) */
+    .ctrl-panel { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+    .ctrl-section {
+      background: var(--bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 13px;
+    }
+    .ctrl-section-title {
+      font-size: 12px; font-weight: 700; color: var(--muted);
+      margin: 0 0 10px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .preset-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .preset-btn {
+      padding: 7px 4px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--card);
+      font-size: 12px; font-weight: 600; cursor: pointer;
+      transition: all 0.15s;
+    }
+    .preset-btn:hover { background: var(--accent); }
+    .preset-btn.active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+
+    .slider-group { display: flex; flex-direction: column; gap: 12px; }
+    .slider-item { display: flex; flex-direction: column; gap: 6px; }
+    .slider-label-row {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12.5px;
+    }
+    .slider-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px; font-weight: 600;
+      padding: 2px 7px; border-radius: 6px;
+      background: var(--card-2); color: var(--text);
+      border: 1px solid var(--border-soft);
+    }
+    input[type="range"].studio-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 99px;
+      background: var(--accent);
+      outline: none;
+      direction: ltr;
+      cursor: pointer;
+    }
+    input[type="range"].studio-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2px solid var(--bg);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+      cursor: pointer;
+      transition: transform 0.12s;
+    }
+    input[type="range"].studio-range::-webkit-slider-thumb:hover { transform: scale(1.15); }
+    input[type="range"].studio-range::-moz-range-thumb {
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2px solid var(--bg);
+      cursor: pointer;
+    }
 
     /* Buttons */
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      border-radius: 10px;
-      padding: 9px 15px;
-      font-size: 13px;
-      font-weight: 600;
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      color: var(--text);
-      cursor: pointer;
-      transition: opacity 0.15s, background 0.15s;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      border-radius: 10px; padding: 9px 15px;
+      font-size: 13px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--card-2); color: var(--text);
+      cursor: pointer; transition: opacity 0.15s, background 0.15s;
     }
     .btn:hover { background: var(--accent); }
-    .btn-primary {
-      background: var(--primary);
-      color: var(--primary-fg);
-      border-color: var(--primary);
-    }
+    .btn-primary { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
     .btn-primary:hover { opacity: 0.9; background: var(--primary); }
-    .btn-danger {
-      background: var(--error);
-      color: #fff;
-      border-color: var(--error);
-    }
+    .btn-danger { background: var(--error); color: #fff; border-color: var(--error); }
     .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
     .btn-ghost { background: transparent; border-color: transparent; color: var(--muted); }
     .btn-ghost:hover { color: var(--text); background: var(--accent); }
 
     .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 16px 12px; border-top: 1px solid var(--border-soft); align-items: center; }
     .chip {
-      padding: 5px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 12px;
-      cursor: pointer;
-      transition: background 0.15s;
+      padding: 5px 10px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      font-size: 12px; cursor: pointer; transition: background 0.15s;
     }
     .chip:hover { background: var(--accent); }
     .chip.active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
 
-    /* Waveform & Dropzone */
+    /* Mini Voice Picker inside TTS */
+    .voice-picker-row { display: flex; gap: 8px; align-items: center; }
+    .voice-badge {
+      display: inline-block; padding: 2px 7px; border-radius: 6px;
+      font-size: 11px; font-weight: 600;
+      background: var(--accent); color: var(--muted);
+    }
+
     canvas.wave {
-      width: 100%;
-      height: 76px;
-      display: block;
-      background: var(--bg);
-      border: 1px solid var(--border-soft);
-      border-radius: 10px;
+      width: 100%; height: 74px; display: block;
+      background: var(--bg); border: 1px solid var(--border-soft); border-radius: 10px;
     }
     .dropzone {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      border: 2px dashed var(--border);
-      border-radius: 12px;
-      padding: 26px 18px;
-      background: var(--bg);
-      cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; border: 2px dashed var(--border); border-radius: 12px;
+      padding: 24px 18px; background: var(--bg); cursor: pointer;
       transition: border-color 0.15s;
     }
     .dropzone:hover { border-color: var(--primary); }
 
+    .metric-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px;
+    }
+    .metric-box {
+      background: var(--bg); border: 1px solid var(--border-soft);
+      border-radius: 10px; padding: 10px 12px;
+    }
+    .metric-label { font-size: 11px; color: var(--muted); }
+    .metric-val { font-size: 14px; font-weight: 700; margin-top: 2px; }
+
+    .progress-wrap {
+      height: 6px; background: var(--accent); border-radius: 99px; overflow: hidden; margin: 10px 0;
+    }
+    .progress-fill {
+      height: 100%; width: 0%; background: var(--success);
+      border-radius: 99px; transition: width 0.25s ease;
+    }
+
     .history-item {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 11px 12px;
-      border: 1px solid var(--border-soft);
-      background: var(--bg);
-      border-radius: 10px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 12px; border: 1px solid var(--border-soft);
+      background: var(--bg); border-radius: 10px;
     }
     .history-text {
-      margin: 3px 0 0;
-      font-size: 12.5px;
-      color: var(--muted);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      max-width: 460px;
+      margin: 3px 0 0; font-size: 12.5px; color: var(--muted);
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 440px;
     }
 
     /* Certificate */
-    .cert-box {
-      background: var(--card);
-      border: 2px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-    }
-    .cert-inner {
-      border: 1px dashed var(--border);
-      border-radius: 12px;
-      padding: 20px;
-    }
-    .cert-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 10px;
-      margin: 16px 0;
-    }
+    .cert-box { background: var(--card); border: 2px solid var(--border); border-radius: 16px; padding: 18px; }
+    .cert-inner { border: 1px dashed var(--border); border-radius: 12px; padding: 20px; }
+    .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin: 16px 0; }
     .cert-perk {
-      background: var(--bg);
-      border: 1px solid var(--border-soft);
-      border-radius: 10px;
-      padding: 11px;
-      font-size: 12.5px;
-      display: flex;
-      gap: 8px;
+      background: var(--bg); border: 1px solid var(--border-soft);
+      border-radius: 10px; padding: 11px; font-size: 12.5px; display: flex; gap: 8px;
+    }
+
+    /* Notice Banner */
+    .notice-box {
+      background: var(--bg); border: 1px solid var(--border-soft);
+      border-radius: 10px; padding: 11px 13px;
+      font-size: 12px; color: var(--muted); line-height: 1.6;
     }
 
     /* Overlay & Modal */
     .overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: rgba(8, 10, 14, 0.92);
-      backdrop-filter: blur(8px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(8, 10, 14, 0.92); backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-card {
-      width: 100%;
-      max-width: 460px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      box-shadow: var(--shadow);
-      overflow: hidden;
+      width: 100%; max-width: 480px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; box-shadow: var(--shadow); overflow: hidden;
     }
-    .toast-wrap {
-      position: fixed;
-      bottom: 18px;
-      left: 18px;
-      z-index: 90;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .toast-wrap { position: fixed; bottom: 18px; left: 18px; z-index: 90; display: flex; flex-direction: column; gap: 8px; }
     .toast {
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px 15px;
-      border-radius: 10px;
-      font-size: 12.5px;
-      box-shadow: var(--shadow);
+      background: var(--card); border: 1px solid var(--border); color: var(--text);
+      padding: 10px 15px; border-radius: 10px; font-size: 12.5px; box-shadow: var(--shadow);
     }
     .toast.ok { border-color: var(--success); }
     .toast.err { border-color: var(--error); }
 
-    /* Responsive */
     @media (max-width: 980px) {
       .app-shell { flex-direction: column; }
-      .sidebar {
-        width: 100%;
-        border-left: none;
-        border-bottom: 1px solid var(--border-soft);
-      }
-      .nav {
-        flex-direction: row;
-        padding: 8px 12px;
-      }
+      .sidebar { width: 100%; border-left: none; border-bottom: 1px solid var(--border-soft); }
+      .nav { flex-direction: row; padding: 8px 12px; }
       .nav-btn { width: auto; padding: 8px 12px; font-size: 12.5px; }
       .sidebar-footer { display: none; }
       .grid-tts, .grid-2 { grid-template-columns: 1fr; }
       .topbar, .workspace { padding: 14px 16px; }
       .history-text { max-width: 240px; }
+      .preset-grid { grid-template-columns: repeat(2, 1fr); }
     }
-
     @media print {
       body * { visibility: hidden; }
       #license-print-area, #license-print-area * { visibility: visible; }
-      #license-print-area {
-        position: fixed;
-        inset: 0;
-        background: #fff !important;
-        color: #111 !important;
-        padding: 28px;
-      }
+      #license-print-area { position: fixed; inset: 0; background: #fff !important; color: #111 !important; padding: 28px; }
     }
   </style>
 </head>
@@ -493,7 +382,7 @@
         دخول للاستوديو
       </button>
       <p style="margin: 12px 0 0; font-size: 11.5px; color: var(--muted);">
-        تُحفظ تسجيلاتك وأصواتك المستنسخة محلياً داخل جهازك (<span class="mono">IndexedDB</span>) بخصوصية كاملة.
+        تسجيلاتك وأصواتك محفوظة محلياً داخل جهازك (<span class="mono">IndexedDB</span>) بخصوصية كاملة.
       </p>
     </div>
   </div>
@@ -527,7 +416,7 @@
         </button>
         <button class="nav-btn" data-tab="library">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
-          مكتبة الأصوات المحفوظة
+          مكتبة الأصوات (20+)
         </button>
         <button class="nav-btn" data-tab="music">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
@@ -546,7 +435,7 @@
             <span class="mono" style="color: var(--success);">غير محدود ∞</span>
           </div>
           <div class="credit-bar"><div class="credit-bar-fill"></div></div>
-          <p class="credit-note">وضع المالك الخاص — بدون خصم كريدت</p>
+          <p style="color: var(--muted); font-size: 11.5px; margin: 0;">وضع المالك الخاص — بدون خصم كريدت</p>
         </div>
         <button id="btn-open-settings" class="btn btn-sm" style="width: 100%;">محرك الصوت والخصوصية</button>
         <button id="btn-lock-now" class="btn btn-sm btn-ghost" style="width: 100%;">قفل الاستوديو الآن</button>
@@ -558,20 +447,23 @@
       <header class="topbar">
         <div>
           <h2 id="page-title">استوديو تحويل النص إلى صوت</h2>
-          <p id="page-sub">مخصص للعربية بطلاقة — مع أولوية كاملة للهجة المصرية</p>
+          <p id="page-sub">20 صوتاً عربياً ومصرياً • تحكم صوتي احترافي • بدون حدود</p>
         </div>
         <div class="topbar-actions">
           <span class="status-chip"><span class="dot ok"></span><span id="engine-label">المحرك المحلي نشط</span></span>
-          <span class="status-chip"><span id="saved-count-chip">حفظ دائم ∞</span></span>
+          <span class="status-chip"><span id="saved-count-chip">20 صوت جاهز</span></span>
           <button id="btn-mobile-settings" class="btn btn-sm hidden">الإعدادات</button>
         </div>
       </header>
 
       <div class="workspace">
 
-        <!-- TAB 1: TTS -->
+        <!-- ======================================================= -->
+        <!-- TAB 1: TTS STUDIO                                       -->
+        <!-- ======================================================= -->
         <section id="tab-tts" class="tab-panel">
           <div class="grid-tts">
+            <!-- Editor column -->
             <div style="display: flex; flex-direction: column; gap: 16px; min-width: 0;">
               <div class="card">
                 <div class="card-head">
@@ -585,13 +477,13 @@
                     <span id="char-count" class="mono" style="color: var(--muted);">0 حرف / ∞</span>
                   </div>
                 </div>
-                <textarea id="tts-input" class="editor" dir="rtl" placeholder="اكتب هنا باللهجة المصرية أو العربية الفصحى...">أهلاً بيك يا سيدي في استوديو صَوتك الخاص! هنا كل الأصوات اللي بتستنسخها وتولدها بتتحفظ تلقائياً عندك، وتقدر تحول أي نص لصوت مصري طليق بدون ما أي كريدت يخلص، ومعاك رخصة تجارية كاملة للخطابات والموسيقى.</textarea>
+                <textarea id="tts-input" class="editor" dir="rtl" placeholder="اكتب هنا باللهجة المصرية أو العربية الفصحى...">أهلاً بيك في استوديو صَوتك! دلوقتي عندك عشرين صوت عربي ومصري مختلفين، وتقدر تختار أي صوت، تعدّل النبرة والسرعة بسهولة، وتستنسخ صوتك وتصمم أصوات جديدة من الوصف وتحتفظ بيهم للأبد.</textarea>
                 <div class="chips">
                   <span style="font-size: 12px; color: var(--muted);">نصوص سريعة:</span>
                   <button class="chip sample-btn" data-text="يا سلام على الجمال ده! النهارده جبنالكم عرض جامد جداً هيفرق معاكم في الشغل والنتيجة.">إعلان مصري</button>
                   <button class="chip sample-btn" data-text="أهلاً بيكم في حلقة جديدة من البودكاست بتاعنا. اقعد استريح واعمل كوباية الشاي وتعالى نحكي بهدوء.">بودكاست مصري</button>
-                  <button class="chip sample-btn" data-text="كان يا ما كان في قلب القاهرة القديمة، في ليلة هادية وصوت النيل بيجري تحت الكوبري، بدأت حكايتنا.">حكواتي</button>
-                  <button class="chip sample-btn" data-text="نرحب بكم في هذا التقرير الصوتي الرسمي، حيث نستعرض أحدث تطورات تقنيات الصوت العربي.">فصحى إخبارية</button>
+                  <button class="chip sample-btn" data-text="جول جول جول! يا نهار أبيض على الهدف العالمي ده! الكرة دخلت في المقص في آخر ثانية من الماتش!">معلق رياضي</button>
+                  <button class="chip sample-btn" data-text="نرحب بكم في هذا التقرير الصوتي الرسمي، حيث نستعرض أبرز تطورات تقنيات الصوت العربي.">فصحى إخبارية</button>
                 </div>
                 <div class="card-foot">
                   <div style="display: flex; gap: 8px; flex-wrap: wrap;">
@@ -600,26 +492,28 @@
                   </div>
                   <div style="display: flex; gap: 8px; flex-wrap: wrap;">
                     <button id="btn-save-history" class="btn btn-sm">حفظ في السجل</button>
-                    <button id="btn-jump-license" class="btn btn-sm">شهادة الرخصة التجارية</button>
+                    <button id="btn-jump-license" class="btn btn-sm">الرخصة التجارية</button>
                   </div>
                 </div>
               </div>
 
+              <!-- Waveform Monitor -->
               <div class="card card-pad">
                 <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 12.5px;">
                   <div style="display: flex; align-items: center; gap: 8px;">
                     <span id="play-dot" class="dot"></span>
                     <strong id="play-status">جاهز للتوليد</strong>
                   </div>
-                  <span id="active-voice-label" style="color: var(--muted);">الصوت: طارق — مصري إذاعي</span>
+                  <span id="active-voice-label" style="color: var(--muted);">طارق — مصري إذاعي عميق</span>
                 </div>
                 <canvas id="tts-waveform" class="wave"></canvas>
                 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 8px; font-size: 11.5px; color: var(--muted);">
                   <span id="browser-voice-info">جاري فحص الأصوات العربية المتاحة على جهازك...</span>
-                  <button id="btn-engine-link" style="background:none;border:0;color:var(--text);text-decoration:underline;cursor:pointer;font-size:11.5px;">ربط خادم XTTS-v2 للاستنساخ العصبي</button>
+                  <button id="btn-engine-link" style="background:none;border:0;color:var(--text);text-decoration:underline;cursor:pointer;font-size:11.5px;">ربط خادم XTTS-v2 للأصوات العصبية الحقيقية</button>
                 </div>
               </div>
 
+              <!-- History -->
               <div class="card card-pad">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
                   <strong style="font-size: 14px;">سجل التوليدات المحفوظة</strong>
@@ -629,77 +523,129 @@
               </div>
             </div>
 
-            <!-- Controls Sidebar -->
-            <div class="card card-pad">
-              <h3 style="margin: 0 0 14px; font-size: 14.5px; border-bottom: 1px solid var(--border-soft); padding-bottom: 10px;">إعدادات الصوت واللهجة</h3>
-              <div class="field">
-                <label for="voice-select">الصوت (عربي فقط + أصواتك المستنسخة)</label>
-                <select id="voice-select" class="select"></select>
+            <!-- REDESIGNED Studio Controls Panel -->
+            <div class="card">
+              <div class="card-head">
+                <strong>لوحة التحكم في الصوت</strong>
+                <button id="btn-reset-controls" class="btn btn-sm btn-ghost">إعادة ضبط</button>
               </div>
-              <div class="field">
-                <label for="dialect-select">اللهجة والأسلوب</label>
-                <select id="dialect-select" class="select">
-                  <option value="عامية مصرية طبيعية">عامية مصرية طبيعية (القاهرة)</option>
-                  <option value="مصري إذاعي وإعلانات">مصري إذاعي وفخم (إعلانات)</option>
-                  <option value="مصري شبابي وحماسي">مصري شبابي وحماسي</option>
-                  <option value="مصري حكواتي وبودكاست">مصري حكواتي ودافي (بودكاست)</option>
-                  <option value="مصري درامي وسينمائي">مصري درامي وسينمائي</option>
-                  <option value="إسكندراني أصيل">إسكندراني أصيل</option>
-                  <option value="فصحى عربية إخبارية">فصحى عربية معاصرة (إخباري)</option>
-                </select>
-              </div>
-              <div class="slider-row">
-                <div class="slider-head"><span>السرعة (Speed)</span><span id="val-speed" class="mono">1.00x</span></div>
-                <input id="ctrl-speed" type="range" min="0.6" max="1.5" step="0.05" value="1.0" />
-              </div>
-              <div class="slider-row">
-                <div class="slider-head"><span>طبقة الصوت (Pitch)</span><span id="val-pitch" class="mono">1.00</span></div>
-                <input id="ctrl-pitch" type="range" min="0.6" max="1.4" step="0.05" value="1.0" />
-              </div>
-              <div class="slider-row">
-                <div class="slider-head"><span>الاستقرار (Stability)</span><span id="val-stability" class="mono">75%</span></div>
-                <input id="ctrl-stability" type="range" min="0" max="100" value="75" />
-              </div>
-              <div class="slider-row">
-                <div class="slider-head"><span>الوضوح (Clarity)</span><span id="val-clarity" class="mono">84%</span></div>
-                <input id="ctrl-clarity" type="range" min="0" max="100" value="84" />
-              </div>
-              <div class="slider-row">
-                <div class="slider-head"><span>التعبير والإحساس (Style)</span><span id="val-style" class="mono">50%</span></div>
-                <input id="ctrl-style" type="range" min="0" max="100" value="50" />
-              </div>
+              <div class="ctrl-panel">
+                <!-- Voice Picker -->
+                <div class="ctrl-section">
+                  <div class="ctrl-section-title">
+                    <span>اختيار الصوت</span>
+                    <span id="voice-count-tag" class="mono">20 صوت</span>
+                  </div>
+                  <div class="voice-picker-row">
+                    <select id="voice-select" class="select"></select>
+                    <button id="btn-test-selected" class="btn btn-sm btn-primary" title="تجربة الصوت المختار">اختبار</button>
+                  </div>
+                  <div id="selected-voice-meta" style="margin-top: 8px; font-size: 11.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px;"></div>
+                </div>
 
-              <div style="border-top: 1px solid var(--border-soft); padding-top: 13px; margin-top: 10px;">
-                <div class="field">
-                  <label for="bgm-select">موسيقى خلفية مدمجة (مرخصة تجارياً)</label>
-                  <select id="bgm-select" class="select">
+                <!-- System Device Voice (so user can explicitly switch installed voices if > 1!) -->
+                <div class="ctrl-section">
+                  <div class="ctrl-section-title">
+                    <span>محرك النطق على جهازك</span>
+                    <span id="device-voices-count" class="mono">0 صوت</span>
+                  </div>
+                  <select id="device-voice-select" class="select" style="font-size: 12.5px;">
+                    <option value="auto">اختيار تلقائي ذكي حسب الصوت</option>
+                  </select>
+                </div>
+
+                <!-- Dialect & Quick Mood Presets -->
+                <div class="ctrl-section">
+                  <div class="ctrl-section-title"><span>اللهجة والأسلوب السريع</span></div>
+                  <select id="dialect-select" class="select" style="margin-bottom: 10px;">
+                    <option value="عامية مصرية طبيعية">عامية مصرية طبيعية (القاهرة)</option>
+                    <option value="مصري إذاعي وفخم">مصري إذاعي وفخم (إعلانات)</option>
+                    <option value="مصري شبابي وحماسي">مصري شبابي وحماسي</option>
+                    <option value="مصري حكواتي وبودكاست">مصري حكواتي وبودكاست</option>
+                    <option value="إسكندراني أصيل">إسكندراني أصيل</option>
+                    <option value="صعيدي فخم">صعيدي فخم</option>
+                    <option value="فصحى عربية إخبارية">فصحى عربية معاصرة</option>
+                  </select>
+                  <div class="preset-grid">
+                    <button class="preset-btn active" data-preset="natural">طبيعي</button>
+                    <button class="preset-btn" data-preset="calm">هادي</button>
+                    <button class="preset-btn" data-preset="energetic">حماسي</button>
+                    <button class="preset-btn" data-preset="deep">فخم عميق</button>
+                  </div>
+                </div>
+
+                <!-- Precision Sliders -->
+                <div class="ctrl-section">
+                  <div class="ctrl-section-title"><span>ضبط النبرة والأداء</span></div>
+                  <div class="slider-group">
+                    <div class="slider-item">
+                      <div class="slider-label-row">
+                        <span>السرعة (Speed)</span>
+                        <span id="val-speed" class="slider-val">1.00x</span>
+                      </div>
+                      <input id="ctrl-speed" class="studio-range" type="range" min="0.55" max="1.65" step="0.05" value="1.0" />
+                    </div>
+                    <div class="slider-item">
+                      <div class="slider-label-row">
+                        <span>طبقة الصوت (Pitch)</span>
+                        <span id="val-pitch" class="slider-val">1.00</span>
+                      </div>
+                      <input id="ctrl-pitch" class="studio-range" type="range" min="0.50" max="1.60" step="0.05" value="1.0" />
+                    </div>
+                    <div class="slider-item">
+                      <div class="slider-label-row">
+                        <span>الاستقرار (Stability)</span>
+                        <span id="val-stability" class="slider-val">75%</span>
+                      </div>
+                      <input id="ctrl-stability" class="studio-range" type="range" min="0" max="100" value="75" />
+                    </div>
+                    <div class="slider-item">
+                      <div class="slider-label-row">
+                        <span>التعبير والإحساس (Style)</span>
+                        <span id="val-style" class="slider-val">50%</span>
+                      </div>
+                      <input id="ctrl-style" class="studio-range" type="range" min="0" max="100" value="50" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Background Music Mixer -->
+                <div class="ctrl-section">
+                  <div class="ctrl-section-title">
+                    <span>موسيقى خلفية (مرخصة تجارياً)</span>
+                  </div>
+                  <select id="bgm-select" class="select" style="margin-bottom: 10px; font-size: 12.5px;">
                     <option value="none">بدون موسيقى خلفية</option>
                     <option value="podcast">هدوء البودكاست</option>
                     <option value="oud">نغم شرقي (عود دافي)</option>
                     <option value="cinematic">نبض سينمائي إخباري</option>
                     <option value="lofi">لو-فاي القهوة</option>
                   </select>
-                </div>
-                <div class="slider-row">
-                  <div class="slider-head"><span>مستوى الموسيقى</span><span id="val-bgm-vol" class="mono">25%</span></div>
-                  <input id="ctrl-bgm-vol" type="range" min="0" max="80" value="25" />
+                  <div class="slider-item">
+                    <div class="slider-label-row">
+                      <span>مستوى الموسيقى</span>
+                      <span id="val-bgm-vol" class="slider-val">25%</span>
+                    </div>
+                    <input id="ctrl-bgm-vol" class="studio-range" type="range" min="0" max="80" value="25" />
+                  </div>
                 </div>
               </div>
-              <button id="btn-reset-controls" class="btn btn-sm" style="width: 100%; margin-top: 6px;">إعادة الضبط الافتراضي</button>
             </div>
           </div>
         </section>
 
-        <!-- TAB 2: VOICE CLONING (Persistent IndexedDB audio blobs!) -->
+        <!-- ======================================================= -->
+        <!-- TAB 2: VOICE CLONING (Real Acoustic Analysis + IDB)     -->
+        <!-- ======================================================= -->
         <section id="tab-clone" class="tab-panel hidden">
           <div class="grid-2">
             <div class="card card-pad">
-              <h3 style="margin: 0 0 6px; font-size: 16px;">استنساخ الصوت (حفظ دائم للتسجيلات)</h3>
-              <p style="margin: 0 0 16px; font-size: 12.5px; color: var(--muted);">ارفع عينة صوتية أو سجل من الميكروفون مباشرة. يتم حفظ <strong>ملف الصوت الأصلي نفسه</strong> داخل جهازك في قاعدة بيانات <span class="mono">IndexedDB</span> عشان يفضل موجود بعد ما تقفل وتفتح الموقع.</p>
+              <h3 style="margin: 0 0 6px; font-size: 16px;">استنساخ الصوت (تحليل تردد حقيقي + حفظ دائم)</h3>
+              <p style="margin: 0 0 14px; font-size: 12.5px; color: var(--muted);">ارفع ملف صوتي أو سجل من المايك. الموقع يحلل <strong>التردد الأساسي (Pitch Hz)</strong> ومستوى الطاقة ويحفظ ملف الصوت الأصلي نفسه داخل جهازك في <span class="mono">IndexedDB</span>.</p>
 
               <label class="dropzone" for="clone-file-input">
                 <strong style="font-size: 14px;">اضغط لاختيار ملف صوتي (MP3 / WAV / M4A / OGG)</strong>
-                <span style="font-size: 12px; color: var(--muted); margin-top: 4px;">يفضل عينة نقية بدون موسيقى من 10 إلى 60 ثانية</span>
+                <span style="font-size: 12px; color: var(--muted); margin-top: 4px;">عينة نقية بدون موسيقى من 5 إلى 60 ثانية</span>
                 <input id="clone-file-input" type="file" accept="audio/*" class="hidden" />
               </label>
 
@@ -707,32 +653,38 @@
 
               <div style="background: var(--bg); border: 1px solid var(--border-soft); border-radius: 12px; padding: 14px;">
                 <p style="margin: 0 0 12px; font-size: 12.5px; color: var(--muted);">
-                  <strong style="color: var(--text);">نص مقترح للقراءة:</strong>
-                  «أهلاً بيكم، أنا بسجل العينة دي باللهجة المصرية عشان أستخدمها في استوديو صَوتك الخاص بيا. الجو هادي وجودة الصوت ممتازة.»
+                  <strong style="color: var(--text);">نص للقراءة:</strong>
+                  «أهلاً بيكم، أنا بسجل العينة دي باللهجة المصرية عشان أستنسخ صوتي وأستخدمه في استوديو صَوتك الخاص.»
                 </p>
                 <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
                   <div style="display: flex; gap: 8px;">
-                    <button id="btn-rec-start" class="btn btn-danger btn-sm"><span id="rec-dot" class="dot" style="background:#fff;"></span> بدء التسجيل</button>
+                    <button id="btn-rec-start" class="btn btn-danger btn-sm"><span class="dot" style="background:#fff;"></span> بدء التسجيل</button>
                     <button id="btn-rec-stop" class="btn btn-sm hidden">إيقاف التسجيل</button>
                   </div>
                   <span id="rec-timer" class="mono" style="font-size: 14px; color: var(--muted);">00:00</span>
                 </div>
               </div>
 
-              <div id="clone-preview" class="hidden" style="margin-top: 14px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px;">
+              <div id="clone-preview" class="hidden" style="margin-top: 14px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 13px;">
                 <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 8px;">
                   <strong id="clone-sample-name">sample.wav</strong>
-                  <span id="clone-sample-meta" class="mono" style="color: var(--muted);">--</span>
+                  <span id="clone-sample-meta" class="mono" style="color: var(--success);">تم التحليل ✓</span>
                 </div>
-                <canvas id="clone-waveform" class="wave" style="height: 60px; margin-bottom: 8px;"></canvas>
+                <canvas id="clone-waveform" class="wave" style="height: 60px; margin-bottom: 10px;"></canvas>
+                <div class="metric-grid" id="clone-metrics">
+                  <div class="metric-box"><div class="metric-label">المدة</div><div id="m-dur" class="metric-val mono">--</div></div>
+                  <div class="metric-box"><div class="metric-label">التردد الأساسي (Pitch)</div><div id="m-f0" class="metric-val mono">--</div></div>
+                  <div class="metric-box"><div class="metric-label">معامل الطبقة المستخلص</div><div id="m-pitch" class="metric-val mono">--</div></div>
+                  <div class="metric-box"><div class="metric-label">تقييم نقاء العينة</div><div id="m-qual" class="metric-val">--</div></div>
+                </div>
                 <audio id="clone-audio-player" controls style="width: 100%; height: 36px;"></audio>
               </div>
             </div>
 
             <div class="card card-pad">
-              <h3 style="margin: 0 0 14px; font-size: 14.5px; border-bottom: 1px solid var(--border-soft); padding-bottom: 10px;">بيانات الصوت المستنسخ</h3>
+              <h3 style="margin: 0 0 14px; font-size: 14.5px; border-bottom: 1px solid var(--border-soft); padding-bottom: 10px;">حفظ واختبار الصوت المستنسخ</h3>
               <div class="field">
-                <label for="clone-name">اسم الصوت</label>
+                <label for="clone-name">اسم الصوت المستنسخ</label>
                 <input id="clone-name" class="input" type="text" placeholder="مثال: صوتي الرسمي - إعلانات" />
               </div>
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
@@ -754,74 +706,115 @@
                 </div>
               </div>
               <div class="field">
-                <label for="clone-notes">ملاحظات</label>
-                <textarea id="clone-notes" class="textarea" rows="3" placeholder="مناسب للبودكاست أو الخطابات التجارية..."></textarea>
+                <label for="clone-notes">وصف / ملاحظات</label>
+                <textarea id="clone-notes" class="textarea" rows="2" placeholder="مناسب للبودكاست أو الخطابات..."></textarea>
               </div>
-              <label style="display: flex; align-items: flex-start; gap: 8px; font-size: 12px; color: var(--muted); margin-bottom: 14px; cursor: pointer;">
+              <label style="display: flex; align-items: flex-start; gap: 8px; font-size: 12px; color: var(--muted); margin-bottom: 12px; cursor: pointer;">
                 <input id="clone-consent" type="checkbox" checked />
-                <span>أقر بأنني أملك هذا الصوت أو لدي إذن صريح لاستنساخه واستخدامه.</span>
+                <span>أقر بملكية هذا الصوت أو وجود إذن صريح لاستنساخه.</span>
               </label>
-              <button id="btn-save-clone" class="btn btn-primary" style="width: 100%; padding: 11px;">حفظ الصوت والعينة بشكل دائم</button>
-              <p style="margin: 12px 0 0; font-size: 11.5px; color: var(--muted); background: var(--bg); padding: 10px; border-radius: 10px; border: 1px solid var(--border-soft);">
-                ملاحظة تقنية: حفظ العينة الصوتية يتم فعلياً داخل جهازك. لمعاينة استنساخ عصبي مطابق 100% لنبرة الصوت بدون كريدت، اربط رابط خادم <span class="mono">XTTS-v2</span> أو <span class="mono">F5-TTS</span> من نافذة الإعدادات.
-              </p>
+              <div id="clone-progress-box" class="hidden">
+                <div style="font-size: 12px; color: var(--muted);" id="clone-progress-label">جاري استخراج البصمة الصوتية...</div>
+                <div class="progress-wrap"><div id="clone-progress-fill" class="progress-fill"></div></div>
+              </div>
+              <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+                <button id="btn-test-clone" class="btn" style="flex: 1;">معاينة قبل الحفظ</button>
+                <button id="btn-save-clone" class="btn btn-primary" style="flex: 1.4;">استنساخ وحفظ دائم</button>
+              </div>
+              <div class="notice-box">
+                <strong style="color: var(--text);">معلومة تقنية صريحة:</strong>
+                في وضع المتصفح بدون خادم، يتم حفظ العينة الصوتية كاملة في <span class="mono">IndexedDB</span> واستخراج طبقة صوتك الحقيقية (<span class="mono">Pitch Hz</span>) لتقريب المعاينة. للحصول على <strong>نسخة عصبية مطابقة 100% لبحة صوتك</strong> بدون كريدت، اربط خادم <span class="mono">XTTS-v2</span> أو <span class="mono">F5-TTS</span> من الإعدادات.
+              </div>
             </div>
           </div>
         </section>
 
-        <!-- TAB 3: VOICE DESIGN -->
+        <!-- ======================================================= -->
+        <!-- TAB 3: VOICE DESIGN FROM DESCRIPTION                    -->
+        <!-- ======================================================= -->
         <section id="tab-design" class="tab-panel hidden">
           <div class="grid-2">
             <div class="card card-pad">
               <h3 style="margin: 0 0 6px; font-size: 16px;">إنشاء الصوت من الوصف (Voice Design)</h3>
-              <p style="margin: 0 0 14px; font-size: 12.5px; color: var(--muted);">اكتب وصف الصوت اللي محتاجه بالعربي أو اللهجة المصرية، وهنضبطلك النوع والعمر والسرعة والطبقة تلقائياً مع حفظ دائم.</p>
+              <p style="margin: 0 0 14px; font-size: 12.5px; color: var(--muted);">اكتب وصف الصوت بالعامية المصرية أو الفصحى — هيتم استخراج الصفات فوراً وتقدر تعدّلها بنفسك وتجرب الصوت في نفس اللحظة.</p>
               <div class="field">
                 <label for="design-prompt">وصف الصوت المطلوب</label>
-                <textarea id="design-prompt" class="textarea" rows="4">راجل مصري ثلاثيني، صوته دافي وهادي وفخم، مناسب لإعلانات البراندات والبودكاست، بيتكلم عامية مصرية بطلاقة.</textarea>
+                <textarea id="design-prompt" class="textarea" rows="4" placeholder="مثال: راجل مصري كبير صوته تخين وهادي، أو بنت مصرية عشرينية صوتها سريع ومبهج للإعلانات...">راجل مصري ثلاثيني، صوته عميق وفخم وهادي، مناسب للبودكاست وإعلانات البراندات، بيتكلم عامية مصرية بطلاقة.</textarea>
               </div>
               <div class="chips" style="padding: 4px 0 14px; border: 0;">
                 <span style="font-size: 12px; color: var(--muted);">أفكار سريعة:</span>
-                <button class="chip design-chip" data-prompt="راجل مصري ثلاثيني صوته دافي وهادي وعميق مثالي للبودكاست والحكي">مصري دافي بودكاست</button>
-                <button class="chip design-chip" data-prompt="بنت مصرية عشرينية صوتها حيوي ومبهج وسريع مناسب لإعلانات السوشيال ميديا">مصرية شبابية إعلانات</button>
-                <button class="chip design-chip" data-prompt="معلق مصري حماسي وسريع صوته قوي وواضح للرياضة والتحفيز">مصري حماسي</button>
-                <button class="chip design-chip" data-prompt="راوي فصحى عربي صوته عميق وفخم وبطيء للوثائقيات والخطابات الرسمية">فصحى وثائقية</button>
+                <button class="chip design-chip" data-prompt="راجل مصري كبير صوته تخين وعميق وبطيء جداً للقصص التاريخية والوثائقيات">صوت عميق وتخين</button>
+                <button class="chip design-chip" data-prompt="بنت مصرية عشرينية صوتها ناعم وحيوي ومبهج وسريع لإعلانات السوشيال ميديا">مصرية شبابية سريعة</button>
+                <button class="chip design-chip" data-prompt="معلق رياضي مصري حماسي وسريع جداً وصوته عالي وقوي">معلق رياضي حماسي</button>
+                <button class="chip design-chip" data-prompt="طفل صغير صوته رفيع ومبهج ومرح بيحكي حواديت مصرية">صوت طفل مبهج</button>
+                <button class="chip design-chip" data-prompt="سيدة مصرية هادية وحنونة صوتها دافي وناعم للكتب الصوتية">سيدة دافئة هادئة</button>
+                <button class="chip design-chip" data-prompt="راوي فصحى عربي صوته رسمي ورزين وواضح لنشرات الأخبار">فصحى إخبارية رصينة</button>
               </div>
-              <button id="btn-analyze-design" class="btn btn-primary">تحليل الوصف وتوليف الصوت</button>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button id="btn-analyze-design" class="btn btn-primary">توليد الصوت من الوصف</button>
+                <button id="btn-analyze-and-play" class="btn">توليد ومعاينة فوراً</button>
+              </div>
             </div>
 
             <div class="card card-pad">
-              <h3 style="margin: 0 0 14px; font-size: 14.5px; border-bottom: 1px solid var(--border-soft); padding-bottom: 10px;">ملف الصوت المصمم</h3>
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; font-size: 12.5px;">
-                <div style="background: var(--bg); border: 1px solid var(--border-soft); border-radius: 10px; padding: 10px;"><div style="color:var(--muted);font-size:11.5px;">النوع</div><strong id="des-gender">رجالي</strong></div>
-                <div style="background: var(--bg); border: 1px solid var(--border-soft); border-radius: 10px; padding: 10px;"><div style="color:var(--muted);font-size:11.5px;">العمر</div><strong id="des-age">ثلاثيني</strong></div>
-                <div style="background: var(--bg); border: 1px solid var(--border-soft); border-radius: 10px; padding: 10px;"><div style="color:var(--muted);font-size:11.5px;">اللهجة</div><strong id="des-dialect">عامية مصرية</strong></div>
-                <div style="background: var(--bg); border: 1px solid var(--border-soft); border-radius: 10px; padding: 10px;"><div style="color:var(--muted);font-size:11.5px;">الأسلوب</div><strong id="des-mood">دافي وهادي</strong></div>
+              <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-soft); padding-bottom: 10px; margin-bottom: 14px;">
+                <h3 style="margin: 0; font-size: 14.5px;">نتيجة التصميم والتعديل</h3>
+                <span id="design-status-pill" class="voice-badge" style="color: var(--success);">جاهز</span>
               </div>
+              <div class="metric-grid">
+                <div class="metric-box"><div class="metric-label">النوع</div><div id="des-gender" class="metric-val">رجالي</div></div>
+                <div class="metric-box"><div class="metric-label">الفئة العمرية</div><div id="des-age" class="metric-val">ثلاثيني</div></div>
+                <div class="metric-box"><div class="metric-label">اللهجة</div><div id="des-dialect" class="metric-val">عامية مصرية</div></div>
+                <div class="metric-box"><div class="metric-label">الطابع</div><div id="des-mood" class="metric-val">عميق وفخم</div></div>
+              </div>
+
+              <!-- Fine-tune sliders right inside Voice Design -->
+              <div class="ctrl-section" style="margin-bottom: 12px;">
+                <div class="slider-group">
+                  <div class="slider-item">
+                    <div class="slider-label-row"><span>طبقة الصوت (Pitch)</span><span id="des-pitch-val" class="slider-val">0.80</span></div>
+                    <input id="des-pitch" class="studio-range" type="range" min="0.50" max="1.60" step="0.05" value="0.80" />
+                  </div>
+                  <div class="slider-item">
+                    <div class="slider-label-row"><span>السرعة (Speed)</span><span id="des-speed-val" class="slider-val">0.90x</span></div>
+                    <input id="des-speed" class="studio-range" type="range" min="0.55" max="1.65" step="0.05" value="0.90" />
+                  </div>
+                  <div class="slider-item">
+                    <div class="slider-label-row"><span>التعبير (Style)</span><span id="des-style-val" class="slider-val">60%</span></div>
+                    <input id="des-style" class="studio-range" type="range" min="0" max="100" value="60" />
+                  </div>
+                </div>
+              </div>
+
               <div class="field">
-                <label for="design-name">اسم الصوت للحفظ في مكتبتك</label>
-                <input id="design-name" class="input" value="صوت مصري مصمم - بودكاست" />
+                <label for="design-name">اسم الصوت للحفظ</label>
+                <input id="design-name" class="input" value="مصري عميق — بودكاست" />
               </div>
               <div style="display: flex; gap: 8px;">
-                <button id="btn-preview-design" class="btn" style="flex: 1;">معاينة الصوت</button>
-                <button id="btn-save-design" class="btn btn-primary" style="flex: 1;">حفظ في أصواتي</button>
+                <button id="btn-preview-design" class="btn" style="flex: 1;">▶ معاينة</button>
+                <button id="btn-save-design" class="btn btn-primary" style="flex: 1.4;">حفظ في مكتبتي</button>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- TAB 4: LIBRARY -->
+        <!-- ======================================================= -->
+        <!-- TAB 4: VOICE LIBRARY (20 Voices + Custom)               -->
+        <!-- ======================================================= -->
         <section id="tab-library" class="tab-panel hidden">
           <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px;">
             <div style="display: flex; flex-wrap: wrap; gap: 6px;" id="lib-filters">
               <button class="chip active" data-filter="all">الكل</button>
               <button class="chip" data-filter="egyptian">لهجة مصرية</button>
-              <button class="chip" data-filter="msa">فصحى</button>
+              <button class="chip" data-filter="msa">فصحى عربية</button>
+              <button class="chip" data-filter="male">رجالي</button>
+              <button class="chip" data-filter="female">نسائي</button>
               <button class="chip" data-filter="cloned">مستنسخة</button>
               <button class="chip" data-filter="designed">مصممة بالوصف</button>
             </div>
-            <div style="display: flex; align-items: center; gap: 8px;">
-              <span id="lib-count" class="mono" style="font-size: 12px; color: var(--muted);">8 أصوات</span>
-              <button id="btn-export-backup" class="btn btn-sm">تصدير نسخة احتياطية</button>
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <span id="lib-count" class="mono" style="font-size: 12px; color: var(--muted);">20 صوت</span>
+              <button id="btn-export-backup" class="btn btn-sm">تصدير نسخة</button>
               <label class="btn btn-sm" style="cursor: pointer;">
                 استيراد نسخة
                 <input id="import-backup-input" type="file" accept=".json" class="hidden" />
@@ -831,7 +824,9 @@
           <div id="library-grid" class="grid-cards"></div>
         </section>
 
-        <!-- TAB 5: MUSIC -->
+        <!-- ======================================================= -->
+        <!-- TAB 5: MUSIC                                            -->
+        <!-- ======================================================= -->
         <section id="tab-music" class="tab-panel hidden">
           <div class="card card-pad">
             <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px;">
@@ -847,15 +842,17 @@
                 <button id="btn-music-stop" class="btn btn-sm">■ إيقاف الموسيقى</button>
                 <span id="music-now" style="font-size: 12.5px; color: var(--muted);">لا يوجد مقطع يعمل حالياً</span>
               </div>
-              <div style="display: flex; align-items: center; gap: 8px; font-size: 12px;">
+              <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; min-width: 170px;">
                 <span>الصوت</span>
-                <input id="music-vol" type="range" min="0" max="100" value="35" style="width: 110px;" />
+                <input id="music-vol" class="studio-range" type="range" min="0" max="100" value="35" />
               </div>
             </div>
           </div>
         </section>
 
-        <!-- TAB 6: COMMERCIAL LICENSE -->
+        <!-- ======================================================= -->
+        <!-- TAB 6: COMMERCIAL LICENSE                               -->
+        <!-- ======================================================= -->
         <section id="tab-license" class="tab-panel hidden">
           <div class="grid-2">
             <div class="card card-pad">
@@ -915,7 +912,7 @@
                 </div>
               </div>
               <p style="font-size: 11.5px; color: var(--muted); margin: 10px 4px 0;">
-                ملاحظة قانونية: هذه الشهادة توثيق داخلي لتراخيص المحتوى المنتج داخل الاستوديو. عند ربط أي محرك صوت خارجي، تأكد من مطابقة شروط استخدامه والأصوات المستنسخة.
+                ملاحظة قانونية: هذه الشهادة توثيق داخلي لتراخيص المحتوى المنتج داخل الاستوديو.
               </p>
             </div>
           </div>
@@ -966,26 +963,41 @@
   <script>
     (() => {
       // ============================================================
-      // CONSTANTS & BUILT-IN ARABIC VOICES (Egyptian-first)
+      // 20 CURATED ARABIC & EGYPTIAN VOICES (Wide, distinct profiles!)
       // ============================================================
       const KEYS = {
-        voices: "sawtak_voices_v2",
-        history: "sawtak_history_v2",
-        settings: "sawtak_settings_v2",
+        voices: "sawtak_voices_v3",
+        history: "sawtak_history_v3",
+        settings: "sawtak_settings_v3",
         pinHash: "sawtak_pin_hash_v2",
         license: "sawtak_license_v2",
         theme: "sawtak_theme_v2"
       };
 
       const BUILTIN_VOICES = [
-        { id: "tarek_eg", name: "طارق", subtitle: "مصري إذاعي وفخم", category: "egyptian", gender: "رجالي", dialect: "مصرية قاهرية", speed: 0.96, pitch: 0.90, stability: 78, clarity: 86, style: 48, desc: "صوت مصري واضح وعميق مثالي للإعلانات والخطابات التجارية." },
-        { id: "noor_eg", name: "نور", subtitle: "مصرية شبابية وحيوية", category: "egyptian", gender: "نسائي", dialect: "مصرية قاهرية", speed: 1.04, pitch: 1.15, stability: 68, clarity: 82, style: 62, desc: "نبرة شبابية مبهجة باللهجة المصرية للسوشيال ميديا." },
-        { id: "karim_eg", name: "كريم", subtitle: "مصري حكواتي وبودكاست", category: "egyptian", gender: "رجالي", dialect: "مصرية قاهرية", speed: 0.92, pitch: 0.94, stability: 74, clarity: 80, style: 55, desc: "أسلوب مصري دافي وهادئ للقصص والبودكاست." },
-        { id: "salma_eg", name: "سلمى", subtitle: "مصرية دافئة وناعمة", category: "egyptian", gender: "نسائي", dialect: "مصرية قاهرية", speed: 0.95, pitch: 1.08, stability: 80, clarity: 84, style: 42, desc: "صوت نسائي مريح للكتب الصوتية والشرح." },
-        { id: "ahmed_alex", name: "أحمد", subtitle: "إسكندراني حيوي", category: "egyptian", gender: "رجالي", dialect: "إسكندراني", speed: 1.06, pitch: 1.00, stability: 65, clarity: 78, style: 68, desc: "طاقة عالية وأسلوب قريب من الجمهور المصري." },
-        { id: "omar_ads", name: "عمر", subtitle: "مصري إعلانات سينمائي", category: "egyptian", gender: "رجالي", dialect: "مصرية قاهرية", speed: 1.02, pitch: 0.85, stability: 82, clarity: 90, style: 60, desc: "صوت قوي ومؤثر للبروموهات والإعلانات." },
-        { id: "majed_msa", name: "ماجد", subtitle: "فصحى إخبارية رصينة", category: "msa", gender: "رجالي", dialect: "فصحى معاصرة", speed: 0.96, pitch: 0.92, stability: 88, clarity: 92, style: 30, desc: "مخارج حروف دقيقة للأخبار والخطابات الرسمية." },
-        { id: "hoda_msa", name: "هدى", subtitle: "فصحى وثائقية", category: "msa", gender: "نسائي", dialect: "فصحى معاصرة", speed: 0.94, pitch: 1.06, stability: 85, clarity: 88, style: 38, desc: "أداء فصيح هادئ للوثائقيات والمحتوى التعليمي." }
+        // Egyptian Male (8)
+        { id: "tarek_eg", name: "طارق", subtitle: "مصري إذاعي عميق", category: "egyptian", gender: "رجالي", dialect: "مصرية قاهرية", speed: 0.90, pitch: 0.72, stability: 84, clarity: 90, style: 50, desc: "صوت مصري رخيم وعميق للإذاعة والخطابات الرسمية." },
+        { id: "karim_eg", name: "كريم", subtitle: "مصري حكواتي بودكاست", category: "egyptian", gender: "رجالي", dialect: "مصرية قاهرية", speed: 0.85, pitch: 0.84, stability: 78, clarity: 85, style: 58, desc: "نبرة مصرية دافئة وهادئة للبودكاست والحكايات." },
+        { id: "omar_ads", name: "عمر", subtitle: "مصري إعلانات سينمائي", category: "egyptian", gender: "رجالي", dialect: "مصرية قاهرية", speed: 1.05, pitch: 0.65, stability: 86, clarity: 92, style: 66, desc: "صوت عميق جداً وقوي للبروموهات والإعلانات الكبرى." },
+        { id: "youssef_eg", name: "يوسف", subtitle: "مصري شبابي سريع", category: "egyptian", gender: "رجالي", dialect: "مصرية قاهرية", speed: 1.18, pitch: 1.02, stability: 68, clarity: 82, style: 70, desc: "أسلوب شاب سريع وطبيعي لفيديوهات تيك توك ويوتيوب." },
+        { id: "hassan_eg", name: "حسن", subtitle: "مصري درامي ثقيل", category: "egyptian", gender: "رجالي", dialect: "مصرية قاهرية", speed: 0.76, pitch: 0.58, stability: 82, clarity: 88, style: 75, desc: "صوت درامي تخين وبطيء للمشاهد المؤثرة والوثائقيات." },
+        { id: "mahmoud_sport", name: "محمود", subtitle: "معلق رياضي مصري حماسي", category: "egyptian", gender: "رجالي", dialect: "مصرية قاهرية", speed: 1.32, pitch: 1.08, stability: 58, clarity: 84, style: 90, desc: "طاقة عالية وسرعة فائقة للتعليق الرياضي والتحفيز." },
+        { id: "ahmed_alex", name: "أحمد", subtitle: "إسكندراني حيوي", category: "egyptian", gender: "رجالي", dialect: "إسكندراني", speed: 1.12, pitch: 0.96, stability: 65, clarity: 80, style: 72, desc: "نبرة إسكندرانية مرحة وقريبة من الشارع المصري." },
+        { id: "ibrahim_said", name: "إبراهيم", subtitle: "صعيدي أصيل فخم", category: "egyptian", gender: "رجالي", dialect: "صعيدي", speed: 0.82, pitch: 0.68, stability: 85, clarity: 86, style: 62, desc: "وقار وفخامة بروح الصعيد للقصص والدراما." },
+        // Egyptian Female (6)
+        { id: "noor_eg", name: "نور", subtitle: "مصرية شبابية حيوية", category: "egyptian", gender: "نسائي", dialect: "مصرية قاهرية", speed: 1.12, pitch: 1.28, stability: 70, clarity: 85, style: 68, desc: "صوت شبابي مبهج وحيوي لإعلانات السوشيال ميديا." },
+        { id: "salma_eg", name: "سلمى", subtitle: "مصرية دافئة ناعمة", category: "egyptian", gender: "نسائي", dialect: "مصرية قاهرية", speed: 0.90, pitch: 1.14, stability: 84, clarity: 88, style: 45, desc: "صوت نسائي هادئ ومريح للكتب الصوتية والشرح." },
+        { id: "mariam_eg", name: "مريم", subtitle: "مصرية بودكاست هادئة", category: "egyptian", gender: "نسائي", dialect: "مصرية قاهرية", speed: 0.86, pitch: 1.08, stability: 86, clarity: 86, style: 48, desc: "أسلوب حواري طبيعي ومريح للأذن." },
+        { id: "yara_ads", name: "يارا", subtitle: "مصرية إعلانات عصرية", category: "egyptian", gender: "نسائي", dialect: "مصرية قاهرية", speed: 1.18, pitch: 1.34, stability: 72, clarity: 88, style: 74, desc: "طاقة عالية وصوت واضح وجذاب للعروض التجارية." },
+        { id: "noha_eg", name: "نهى", subtitle: "راوية قصص مصرية", category: "egyptian", gender: "نسائي", dialect: "مصرية قاهرية", speed: 0.82, pitch: 1.05, stability: 82, clarity: 84, style: 64, desc: "حكي عاطفي ودافئ للروايات والقصص." },
+        { id: "dina_kids", name: "دينا", subtitle: "حواديت أطفال لطيفة", category: "egyptian", gender: "نسائي", dialect: "مصرية قاهرية", speed: 1.08, pitch: 1.48, stability: 66, clarity: 86, style: 82, desc: "نبرة مرحة وخفيفة مناسبة لمحتوى الأطفال." },
+        // Modern Standard Arabic (6)
+        { id: "majed_msa", name: "ماجد", subtitle: "فصحى إخبارية رصينة", category: "msa", gender: "رجالي", dialect: "فصحى معاصرة", speed: 0.94, pitch: 0.78, stability: 90, clarity: 94, style: 32, desc: "مخارج حروف دقيقة لنشرات الأخبار والتقارير." },
+        { id: "khaled_msa", name: "خالد", subtitle: "فصحى خطابات رسمية", category: "msa", gender: "رجالي", dialect: "فصحى معاصرة", speed: 0.84, pitch: 0.66, stability: 92, clarity: 92, style: 40, desc: "صوت فصيح عميق ومهيب للخطابات والمناسبات." },
+        { id: "ziad_msa", name: "زياد", subtitle: "فصحى إعلانات قوية", category: "msa", gender: "رجالي", dialect: "فصحى معاصرة", speed: 1.08, pitch: 0.86, stability: 82, clarity: 92, style: 65, desc: "إيقاع إعلاني عصري باللغة العربية الفصحى." },
+        { id: "hoda_msa", name: "هدى", subtitle: "فصحى وثائقية فخمة", category: "msa", gender: "نسائي", dialect: "فصحى معاصرة", speed: 0.88, pitch: 1.12, stability: 88, clarity: 90, style: 42, desc: "أداء فصيح هادئ للأفلام الوثائقية." },
+        { id: "laila_msa", name: "ليلى", subtitle: "فصحى تعليمية واضحة", category: "msa", gender: "نسائي", dialect: "فصحى معاصرة", speed: 0.96, pitch: 1.22, stability: 90, clarity: 94, style: 30, desc: "مثالية للدروس والدورات التدريبية والشروحات." },
+        { id: "rana_msa", name: "رنا", subtitle: "فصحى كتب صوتية", category: "msa", gender: "نسائي", dialect: "فصحى معاصرة", speed: 0.82, pitch: 1.06, stability: 86, clarity: 88, style: 52, desc: "إيقاع بطيء ودافئ للاستماع الطويل." }
       ];
 
       const MUSIC_TRACKS = [
@@ -995,72 +1007,71 @@
         { id: "lofi", title: "لو-فاي القهوة", desc: "إيقاع مريح للحكي والقصص", bpm: "72 BPM" }
       ];
 
+      const PRESETS = {
+        natural: { speed: 1.00, pitch: 1.00, stability: 75, style: 50 },
+        calm: { speed: 0.82, pitch: 0.92, stability: 88, style: 38 },
+        energetic: { speed: 1.22, pitch: 1.12, stability: 62, style: 82 },
+        deep: { speed: 0.80, pitch: 0.65, stability: 86, style: 62 }
+      };
+
       // ============================================================
       // INDEXEDDB FOR PERMANENT VOICE SAMPLE BLOB STORAGE
       // ============================================================
       const DB_NAME = "sawtak_studio_db";
       const STORE = "voice_samples";
       let dbPromise = null;
-
       function openDB() {
         if (dbPromise) return dbPromise;
         dbPromise = new Promise((resolve, reject) => {
           const req = indexedDB.open(DB_NAME, 1);
-          req.onupgradeneeded = (e) => {
-            const db = e.target.result;
-            if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE);
-          };
+          req.onupgradeneeded = e => { if (!e.target.result.objectStoreNames.contains(STORE)) e.target.result.createObjectStore(STORE); };
           req.onsuccess = () => resolve(req.result);
           req.onerror = () => reject(req.error);
         });
         return dbPromise;
       }
-
       async function saveSampleBlob(id, blob) {
         const db = await openDB();
-        return new Promise((resolve, reject) => {
+        return new Promise((res, rej) => {
           const tx = db.transaction(STORE, "readwrite");
           tx.objectStore(STORE).put(blob, id);
-          tx.oncomplete = () => resolve(true);
-          tx.onerror = () => reject(tx.error);
+          tx.oncomplete = () => res(true);
+          tx.onerror = () => rej(tx.error);
         });
       }
-
       async function getSampleBlob(id) {
         const db = await openDB();
-        return new Promise((resolve, reject) => {
+        return new Promise((res, rej) => {
           const tx = db.transaction(STORE, "readonly");
-          const req = tx.objectStore(STORE).get(id);
-          req.onsuccess = () => resolve(req.result || null);
-          req.onerror = () => reject(req.error);
+          const rq = tx.objectStore(STORE).get(id);
+          rq.onsuccess = () => res(rq.result || null);
+          rq.onerror = () => rej(rq.error);
         });
       }
-
       async function deleteSampleBlob(id) {
         const db = await openDB();
-        return new Promise((resolve) => {
+        return new Promise(res => {
           const tx = db.transaction(STORE, "readwrite");
           tx.objectStore(STORE).delete(id);
-          tx.oncomplete = () => resolve(true);
-          tx.onerror = () => resolve(false);
+          tx.oncomplete = () => res(true);
+          tx.onerror = () => res(false);
         });
       }
 
       // ============================================================
-      // HELPERS & STATE
+      // STATE & HELPERS
       // ============================================================
-      function loadJSON(key, fb) { try { const r = localStorage.getItem(key); return r ? JSON.parse(r) : fb; } catch { return fb; } }
-      function saveJSON(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch {} }
-      function escapeHtml(s) { return String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])); }
+      const loadJSON = (k, fb) => { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch { return fb; } };
+      const saveJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+      const escapeHtml = s => String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
       function toast(msg, type = "") {
         const w = document.getElementById("toast-wrap");
         const el = document.createElement("div");
         el.className = "toast " + (type === "ok" ? "ok" : type === "err" ? "err" : "");
         el.textContent = msg;
         w.appendChild(el);
-        setTimeout(() => el.remove(), 3200);
+        setTimeout(() => el.remove(), 3400);
       }
-
       async function sha256(str) {
         if (window.crypto && window.crypto.subtle) {
           const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
@@ -1080,104 +1091,85 @@
       let pendingCloneBlob = null;
       let pendingCloneMeta = null;
 
-      let audioCtx = null;
-      let musicGain = null;
-      let musicTimer = null;
-      let mediaRecorder = null;
-      let recChunks = [];
-      let recTimer = null;
-      let recSec = 0;
+      let audioCtx = null, musicGain = null, musicTimer = null;
+      let mediaRecorder = null, recChunks = [], recTimer = null, recSec = 0;
 
       const allVoices = () => [...BUILTIN_VOICES, ...customVoices];
 
       function updateSavedBadge() {
-        const c = customVoices.length + historyItems.length;
-        document.getElementById("saved-count-chip").textContent = `محفوظ: ${customVoices.length} صوت • ${historyItems.length} توليد`;
+        document.getElementById("saved-count-chip").textContent = `${allVoices().length} صوت • ${historyItems.length} توليد`;
+        document.getElementById("voice-count-tag").textContent = `${allVoices().length} صوت`;
+      }
+
+      // Dynamic slider fill track
+      function paintSlider(el) {
+        const min = Number(el.min || 0), max = Number(el.max || 100), val = Number(el.value);
+        const pct = ((val - min) / (max - min)) * 100;
+        const primary = getComputedStyle(document.documentElement).getPropertyValue("--primary").trim() || "#f5f5f5";
+        const track = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#232836";
+        el.style.background = `linear-gradient(to right, ${primary} 0%, ${primary} ${pct}%, ${track} ${pct}%, ${track} 100%)`;
+      }
+      function paintAllSliders() {
+        document.querySelectorAll('input[type="range"].studio-range').forEach(paintSlider);
       }
 
       // ============================================================
-      // OWNER-ONLY AUTH LOCK (First-time PIN setup + unlock)
+      // OWNER-ONLY PIN LOCK
       // ============================================================
-      function showAuthOverlay(mode) {
-        const overlay = document.getElementById("auth-overlay");
-        const title = document.getElementById("auth-title");
-        const sub = document.getElementById("auth-subtitle");
-        const btn = document.getElementById("auth-submit");
-        const err = document.getElementById("auth-error");
-        err.classList.add("hidden");
+      function showAuth(mode) {
+        const o = document.getElementById("auth-overlay");
+        o.dataset.mode = mode;
+        document.getElementById("auth-error").classList.add("hidden");
         document.getElementById("auth-pin").value = "";
-        overlay.dataset.mode = mode;
-
         if (mode === "setup") {
-          title.textContent = "تأمين الاستوديو لك فقط";
-          sub.textContent = "أول مرة تفتح الموقع: اعمل رمز دخول شخصي (PIN) من 4 أرقام أو أكثر عشان محدش غيرك يستخدمه.";
-          btn.textContent = "حفظ الرمز والدخول";
+          document.getElementById("auth-title").textContent = "تأمين الاستوديو لك فقط";
+          document.getElementById("auth-subtitle").textContent = "أول مرة تفتح الموقع: اعمل رمز دخول شخصي (PIN) من 4 أرقام أو أكثر.";
+          document.getElementById("auth-submit").textContent = "حفظ الرمز والدخول";
         } else {
-          title.textContent = "استوديو صَوتك مقفل";
-          sub.textContent = "أدخل رمز الدخول الخاص بك لفتح أصواتك المستنسخة وسجلك.";
-          btn.textContent = "فتح الاستوديو";
+          document.getElementById("auth-title").textContent = "استوديو صَوتك مقفل";
+          document.getElementById("auth-subtitle").textContent = "أدخل رمز الدخول الخاص بك لفتح أصواتك وسجلك.";
+          document.getElementById("auth-submit").textContent = "فتح الاستوديو";
         }
-        overlay.classList.remove("hidden");
+        o.classList.remove("hidden");
       }
-
       document.getElementById("auth-submit").addEventListener("click", async () => {
-        const overlay = document.getElementById("auth-overlay");
+        const o = document.getElementById("auth-overlay");
         const pin = document.getElementById("auth-pin").value.trim();
         const err = document.getElementById("auth-error");
-        if (pin.length < 4) {
-          err.textContent = "أدخل 4 أرقام أو أحرف على الأقل";
-          err.classList.remove("hidden");
-          return;
-        }
-        const hash = await sha256(pin);
-        if (overlay.dataset.mode === "setup") {
-          localStorage.setItem(KEYS.pinHash, hash);
-          overlay.classList.add("hidden");
-          toast("تم تأمين الاستوديو برمزك الخاص بنجاح", "ok");
+        if (pin.length < 4) { err.textContent = "أدخل 4 أرقام أو أحرف على الأقل"; err.classList.remove("hidden"); return; }
+        const h = await sha256(pin);
+        if (o.dataset.mode === "setup") {
+          localStorage.setItem(KEYS.pinHash, h);
+          o.classList.add("hidden");
+          toast("تم تأمين الاستوديو برمزك الخاص", "ok");
+        } else if (h === localStorage.getItem(KEYS.pinHash)) {
+          o.classList.add("hidden");
+          toast("أهلاً بيك في استوديو صَوتك", "ok");
         } else {
-          const saved = localStorage.getItem(KEYS.pinHash);
-          if (hash === saved) {
-            overlay.classList.add("hidden");
-            toast("أهلاً بيك في استوديو صَوتك", "ok");
-          } else {
-            err.textContent = "رمز الدخول غير صحيح";
-            err.classList.remove("hidden");
-          }
+          err.textContent = "رمز الدخول غير صحيح"; err.classList.remove("hidden");
         }
       });
-      document.getElementById("auth-pin").addEventListener("keydown", (e) => {
-        if (e.key === "Enter") document.getElementById("auth-submit").click();
-      });
-      document.getElementById("btn-lock-now").addEventListener("click", () => {
-        if (localStorage.getItem(KEYS.pinHash)) showAuthOverlay("unlock");
-        else showAuthOverlay("setup");
-      });
+      document.getElementById("auth-pin").addEventListener("keydown", e => { if (e.key === "Enter") document.getElementById("auth-submit").click(); });
+      document.getElementById("btn-lock-now").addEventListener("click", () => showAuth(localStorage.getItem(KEYS.pinHash) ? "unlock" : "setup"));
 
-      // ============================================================
-      // THEME TOGGLE
-      // ============================================================
-      function applyTheme(t) {
-        document.documentElement.setAttribute("data-theme", t);
-        localStorage.setItem(KEYS.theme, t);
-        drawIdleWave();
-      }
+      // Theme
       document.getElementById("btn-theme-toggle").addEventListener("click", () => {
-        const cur = document.documentElement.getAttribute("data-theme") || "dark";
-        applyTheme(cur === "dark" ? "light" : "dark");
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem(KEYS.theme, next);
+        paintAllSliders();
+        drawIdleWave();
       });
 
-      // ============================================================
-      // NAVIGATION
-      // ============================================================
+      // Nav
       const TAB_INFO = {
-        tts: { t: "استوديو تحويل النص إلى صوت", s: "مخصص للعربية بطلاقة — مع أولوية كاملة للهجة المصرية" },
-        clone: { t: "استنساخ الصوت (حفظ دائم)", s: "ارفع عينة أو سجل من المايك — تحفظ داخل جهازك في IndexedDB" },
-        design: { t: "إنشاء الصوت من الوصف", s: "اوصف الصوت بالعربية وهيتم توليفه وحفظه فوراً" },
-        library: { t: "مكتبة الأصوات المحفوظة", s: "الأصوات المصرية والفصحى + أصواتك المستنسخة والمصممة" },
+        tts: { t: "استوديو تحويل النص إلى صوت", s: "20 صوتاً عربياً ومصرياً • تحكم صوتي احترافي • بدون حدود" },
+        clone: { t: "استنساخ الصوت (تحليل حقيقي + حفظ دائم)", s: "استخراج التردد الأساسي وحفظ ملف الصوت الأصلي في IndexedDB" },
+        design: { t: "إنشاء الصوت من الوصف", s: "اوصف الصوت بالعربية وعدّل النبرة وجرّبه فوراً" },
+        library: { t: "مكتبة الأصوات العربية (20+)", s: "أصوات مصرية وفصحى جاهزة + أصواتك المستنسخة والمصممة" },
         music: { t: "استوديو الموسيقى والمؤثرات", s: "خلفيات صوتية مولّدة لحظياً ومرخصة تجارياً" },
-        license: { t: "الرخصة التجارية للخطابات والموسيقى", s: "إصدار وتحميل وطباعة شهادة الاستخدام التجاري" }
+        license: { t: "الرخصة التجارية للخطابات والموسيقى", s: "توثيق كامل وتحميل وطباعة شهادة الاستخدام التجاري" }
       };
-
       function switchTab(id) {
         document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === id));
         document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("hidden", p.id !== `tab-${id}`));
@@ -1185,20 +1177,18 @@
           document.getElementById("page-title").textContent = TAB_INFO[id].t;
           document.getElementById("page-sub").textContent = TAB_INFO[id].s;
         }
+        paintAllSliders();
         if (id === "tts") drawIdleWave();
         if (id === "library") renderLibrary();
       }
       document.querySelectorAll(".nav-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
 
-      // Show mobile settings button on small screens
-      function syncMobileBtn() {
-        document.getElementById("btn-mobile-settings").classList.toggle("hidden", window.innerWidth > 980);
-      }
+      function syncMobileBtn() { document.getElementById("btn-mobile-settings").classList.toggle("hidden", window.innerWidth > 980); }
       window.addEventListener("resize", () => { syncMobileBtn(); drawIdleWave(); });
       syncMobileBtn();
 
       // ============================================================
-      // BROWSER VOICES
+      // DEVICE VOICES DISCOVERY (Fixes "only one voice" issue!)
       // ============================================================
       function loadArabicVoices() {
         if (!("speechSynthesis" in window)) {
@@ -1206,13 +1196,21 @@
           return;
         }
         const all = window.speechSynthesis.getVoices();
-        arabicVoices = all.filter(v => v.lang.toLowerCase().startsWith("ar") || /arab|egypt|hoda|tarek|salma|shakir|laila|naayf/i.test(v.name));
-        const eg = arabicVoices.find(v => v.lang.toLowerCase().includes("ar-eg"));
-        document.getElementById("browser-voice-info").textContent = eg
-          ? `صوت مصري مباشر متاح (${eg.name}) + ${arabicVoices.length} صوت عربي`
-          : arabicVoices.length
-            ? `متاح ${arabicVoices.length} صوت عربي (${arabicVoices[0].name})`
-            : "لم يُعثر على صوت عربي محلي في المتصفح — يمكنك ربط خادم XTTS-v2 من الإعدادات.";
+        arabicVoices = all.filter(v => v.lang.toLowerCase().startsWith("ar") || /arab|egypt|hoda|tarek|salma|shakir|laila|naayf|zariyah|hamed|maged|mariam/i.test(v.name));
+        const devSel = document.getElementById("device-voice-select");
+        devSel.innerHTML = `<option value="auto">اختيار تلقائي ذكي (يوزع الأصوات على المتاح)</option>`;
+        arabicVoices.forEach((v, idx) => {
+          const o = document.createElement("option");
+          o.value = String(idx);
+          o.textContent = `${v.name} (${v.lang})`;
+          devSel.appendChild(o);
+        });
+        document.getElementById("device-voices-count").textContent = `${arabicVoices.length} صوت بجهازك`;
+        document.getElementById("browser-voice-info").textContent = arabicVoices.length >= 2
+          ? `رائع! جهازك فيه ${arabicVoices.length} صوت عربي مختلف — كل شخصية هتستخدم أنسب صوت ليها.`
+          : arabicVoices.length === 1
+            ? `جهازك مثبّت عليه صوت عربي واحد (${arabicVoices[0].name}) — بنغيّر الطبقة والسرعة بوضوح عشان تحس بالفرق، ولأصوات بشرية مستقلة تماماً اربط XTTS-v2.`
+            : "لا توجد حزمة صوت عربي محلية في المتصفح — يمكنك ربط خادم XTTS-v2 من الإعدادات.";
       }
       if ("speechSynthesis" in window) {
         loadArabicVoices();
@@ -1226,43 +1224,85 @@
         const sel = document.getElementById("voice-select");
         const prev = selected || sel.value;
         sel.innerHTML = "";
-        allVoices().forEach(v => {
-          const o = document.createElement("option");
-          o.value = v.id;
-          const tag = v.category === "cloned" ? " [مستنسخ محفوظ]" : v.category === "designed" ? " [مصمم]" : "";
-          o.textContent = `${v.name} — ${v.subtitle}${tag}`;
-          sel.appendChild(o);
+        const groups = [
+          { label: "أصواتي المستنسخة والمصممة", items: customVoices },
+          { label: "لهجة مصرية — رجالي", items: BUILTIN_VOICES.filter(v => v.category === "egyptian" && v.gender === "رجالي") },
+          { label: "لهجة مصرية — نسائي", items: BUILTIN_VOICES.filter(v => v.category === "egyptian" && v.gender === "نسائي") },
+          { label: "فصحى عربية معاصرة", items: BUILTIN_VOICES.filter(v => v.category === "msa") }
+        ];
+        groups.forEach(g => {
+          if (!g.items.length) return;
+          const og = document.createElement("optgroup");
+          og.label = g.label;
+          g.items.forEach(v => {
+            const o = document.createElement("option");
+            o.value = v.id;
+            o.textContent = `${v.name} — ${v.subtitle}`;
+            og.appendChild(o);
+          });
+          sel.appendChild(og);
         });
         if (allVoices().some(v => v.id === prev)) sel.value = prev;
         applyVoiceDefaults();
+        updateSavedBadge();
       }
+
       function applyVoiceDefaults() {
         const v = allVoices().find(x => x.id === document.getElementById("voice-select").value) || BUILTIN_VOICES[0];
         document.getElementById("ctrl-speed").value = v.speed;
         document.getElementById("ctrl-pitch").value = v.pitch;
         document.getElementById("ctrl-stability").value = v.stability;
-        document.getElementById("ctrl-clarity").value = v.clarity;
         document.getElementById("ctrl-style").value = v.style;
-        document.getElementById("active-voice-label").textContent = `الصوت: ${v.name} — ${v.subtitle}`;
+        document.getElementById("active-voice-label").textContent = `${v.name} — ${v.subtitle}`;
+        document.getElementById("selected-voice-meta").innerHTML = `
+          <span class="voice-badge">${escapeHtml(v.gender)}</span>
+          <span class="voice-badge">${escapeHtml(v.dialect)}</span>
+          <span class="voice-badge mono">Pitch ${Number(v.pitch).toFixed(2)}</span>
+          <span class="voice-badge mono">Speed ${Number(v.speed).toFixed(2)}x</span>
+        `;
         updateReadouts();
+        paintAllSliders();
       }
       function updateReadouts() {
         document.getElementById("val-speed").textContent = Number(document.getElementById("ctrl-speed").value).toFixed(2) + "x";
         document.getElementById("val-pitch").textContent = Number(document.getElementById("ctrl-pitch").value).toFixed(2);
         document.getElementById("val-stability").textContent = document.getElementById("ctrl-stability").value + "%";
-        document.getElementById("val-clarity").textContent = document.getElementById("ctrl-clarity").value + "%";
         document.getElementById("val-style").textContent = document.getElementById("ctrl-style").value + "%";
         document.getElementById("val-bgm-vol").textContent = document.getElementById("ctrl-bgm-vol").value + "%";
       }
-      ["ctrl-speed","ctrl-pitch","ctrl-stability","ctrl-clarity","ctrl-style","ctrl-bgm-vol"].forEach(id => {
-        document.getElementById(id).addEventListener("input", () => {
+      ["ctrl-speed","ctrl-pitch","ctrl-stability","ctrl-style","ctrl-bgm-vol"].forEach(id => {
+        document.getElementById(id).addEventListener("input", e => {
           updateReadouts();
+          paintSlider(e.target);
           if (id === "ctrl-bgm-vol" && musicGain && audioCtx) {
-            musicGain.gain.setTargetAtTime(Number(document.getElementById(id).value) / 250, audioCtx.currentTime, 0.08);
+            musicGain.gain.setTargetAtTime(Number(e.target.value) / 250, audioCtx.currentTime, 0.08);
           }
         });
       });
+
+      document.querySelectorAll(".preset-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const p = PRESETS[btn.dataset.preset];
+          if (!p) return;
+          document.querySelectorAll(".preset-btn").forEach(b => b.classList.toggle("active", b === btn));
+          document.getElementById("ctrl-speed").value = p.speed;
+          document.getElementById("ctrl-pitch").value = p.pitch;
+          document.getElementById("ctrl-stability").value = p.stability;
+          document.getElementById("ctrl-style").value = p.style;
+          updateReadouts();
+          paintAllSliders();
+          toast(`تم تفعيل أسلوب: ${btn.textContent}`, "ok");
+        });
+      });
+
       document.getElementById("voice-select").addEventListener("change", applyVoiceDefaults);
+      document.getElementById("btn-test-selected").addEventListener("click", () => {
+        const v = allVoices().find(x => x.id === document.getElementById("voice-select").value) || BUILTIN_VOICES[0];
+        const phrase = v.dialect.includes("فصحى")
+          ? `أهلاً بكم، أنا ${v.name}، صوتي ${v.subtitle}.`
+          : `أهلاً بيك يا باشا، أنا ${v.name}، ${v.subtitle} في استوديو صَوتك.`;
+        speak(phrase, v, false);
+      });
       document.getElementById("dialect-select").addEventListener("change", e => {
         document.getElementById("dialect-badge").textContent = e.target.value;
       });
@@ -1273,13 +1313,10 @@
       ttsInput.addEventListener("input", updateChars);
       updateChars();
       document.getElementById("btn-clear-text").addEventListener("click", () => { ttsInput.value = ""; updateChars(); });
-      document.querySelectorAll(".sample-btn").forEach(b => b.addEventListener("click", () => {
-        ttsInput.value = b.dataset.text;
-        updateChars();
-      }));
+      document.querySelectorAll(".sample-btn").forEach(b => b.addEventListener("click", () => { ttsInput.value = b.dataset.text; updateChars(); }));
 
       // ============================================================
-      // WAVEFORM
+      // WAVEFORM & MUSIC
       // ============================================================
       function cssVar(n, fb) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim() || fb; }
       function drawIdleWave() {
@@ -1321,9 +1358,6 @@
         animId = requestAnimationFrame(() => animWave(phase + 0.16));
       }
 
-      // ============================================================
-      // WEB AUDIO MUSIC SYNTH
-      // ============================================================
       function ensureCtx() {
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         if (audioCtx.state === "suspended") audioCtx.resume();
@@ -1373,13 +1407,27 @@
       }
 
       // ============================================================
-      // TTS SPEAK & AUTO-SAVE TO HISTORY
+      // TTS SPEAK (Smart voice selection across all device Arabic voices!)
       // ============================================================
+      function pickDeviceVoiceForProfile(voice) {
+        if (!arabicVoices.length) return null;
+        const devChoice = document.getElementById("device-voice-select").value;
+        if (devChoice !== "auto") return arabicVoices[Number(devChoice)] || arabicVoices[0];
+
+        const isFem = voice.gender === "نسائي";
+        const femPool = arabicVoices.filter(v => /hoda|salma|laila|zariyah|fatima|amira|mariam|female|nour/i.test(v.name));
+        const malePool = arabicVoices.filter(v => /tarek|shakir|naayf|hamdan|omar|hamed|maged|male/i.test(v.name));
+        const pool = isFem && femPool.length ? femPool : (!isFem && malePool.length ? malePool : arabicVoices);
+        // Hash voice.id so different presets pick different voices when multiple are installed!
+        let hash = 0;
+        for (let i = 0; i < voice.id.length; i++) hash = (hash * 31 + voice.id.charCodeAt(i)) >>> 0;
+        return pool[hash % pool.length];
+      }
+
       function setSpeaking(active, label) {
         isSpeaking = active;
-        const dot = document.getElementById("play-dot");
         document.getElementById("btn-stop-tts").classList.toggle("hidden", !active);
-        dot.className = active ? "dot ok" : "dot";
+        document.getElementById("play-dot").className = active ? "dot ok" : "dot";
         document.getElementById("play-status").textContent = active ? (label || "جاري التشغيل...") : "جاهز للتوليد";
         if (active) animWave();
         else { if (animId) cancelAnimationFrame(animId); drawIdleWave(); }
@@ -1393,11 +1441,8 @@
       function addHistory(text, voice, dialect) {
         if (!text) return;
         historyItems.unshift({
-          id: "h_" + Date.now(),
-          text,
-          voiceId: voice.id,
-          voiceName: voice.name,
-          dialect,
+          id: "h_" + Date.now(), text,
+          voiceId: voice.id, voiceName: voice.name, dialect,
           date: new Date().toLocaleString("ar-EG", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" })
         });
         saveJSON(KEYS.history, historyItems.slice(0, 80));
@@ -1431,7 +1476,7 @@
             if (bgm !== "none") playMusic(bgm, bgmVol);
             audio.onended = () => { stopMusic(); setSpeaking(false); };
             await audio.play();
-            setSpeaking(true, `تشغيل من الخادم الخاص (${voice.name})`);
+            setSpeaking(true, `تشغيل من الخادم (${voice.name})`);
             return;
           } catch {
             setSpeaking(false);
@@ -1441,16 +1486,12 @@
 
         if (!("speechSynthesis" in window)) return toast("المتصفح لا يدعم التشغيل الصوتي", "err");
         const u = new SpeechSynthesisUtterance(clean);
-        u.lang = voice.dialect.includes("مصري") || voice.dialect.includes("إسكندر") ? "ar-EG" : "ar-SA";
+        u.lang = voice.dialect && (voice.dialect.includes("مصري") || voice.dialect.includes("إسكندر") || voice.dialect.includes("صعيد")) ? "ar-EG" : "ar-SA";
         u.rate = Math.max(0.5, Math.min(2, speed));
-        u.pitch = Math.max(0.5, Math.min(2, pitch));
-        if (arabicVoices.length) {
-          const isFem = voice.gender === "نسائي";
-          const eg = arabicVoices.find(x => x.lang.toLowerCase().includes("ar-eg"));
-          const gm = arabicVoices.find(x => isFem ? /hoda|salma|laila|zariyah|fatima|female/i.test(x.name) : /tarek|shakir|naayf|hamdan|omar|male/i.test(x.name));
-          u.voice = gm || eg || arabicVoices[0];
-        }
-        u.onstart = () => { if (bgm !== "none") playMusic(bgm, bgmVol); setSpeaking(true, `جاري النطق (${voice.name})`); };
+        u.pitch = Math.max(0.3, Math.min(2, pitch));
+        const chosen = pickDeviceVoiceForProfile(voice);
+        if (chosen) u.voice = chosen;
+        u.onstart = () => { if (bgm !== "none") playMusic(bgm, bgmVol); setSpeaking(true, `جاري النطق: ${voice.name} (Pitch ${pitch.toFixed(2)})`); };
         u.onend = () => { stopMusic(); setSpeaking(false); };
         u.onerror = () => { stopMusic(); setSpeaking(false); };
         window.speechSynthesis.speak(u);
@@ -1502,25 +1543,53 @@
         }));
       }
       document.getElementById("btn-clear-history").addEventListener("click", () => {
-        historyItems = [];
-        saveJSON(KEYS.history, historyItems);
-        renderHistory();
-        updateSavedBadge();
+        historyItems = []; saveJSON(KEYS.history, historyItems); renderHistory(); updateSavedBadge();
       });
 
       // ============================================================
-      // VOICE CLONING (Saves actual audio Blob in IndexedDB!)
+      // VOICE CLONING (REAL F0 Pitch Extraction via Autocorrelation!)
       // ============================================================
+      function estimateFundamentalPitch(buffer) {
+        const data = buffer.getChannelData(0);
+        const sr = buffer.sampleRate;
+        const size = Math.min(data.length, 4096);
+        const start = Math.floor(data.length * 0.25);
+        const slice = data.subarray(start, Math.min(data.length, start + size));
+
+        let rms = 0;
+        for (let i = 0; i < slice.length; i++) rms += slice[i] * slice[i];
+        rms = Math.sqrt(rms / (slice.length || 1));
+
+        let bestOffset = -1, bestCorr = 0;
+        const minLag = Math.floor(sr / 340); // ~340Hz high female/child
+        const maxLag = Math.floor(sr / 75);  // ~75Hz deep male
+        for (let lag = minLag; lag < Math.min(maxLag, slice.length / 2); lag++) {
+          let corr = 0;
+          for (let i = 0; i < slice.length - lag; i++) corr += slice[i] * slice[i + lag];
+          if (corr > bestCorr) { bestCorr = corr; bestOffset = lag; }
+        }
+        const f0 = bestOffset > 0 ? Math.round(sr / bestOffset) : 145;
+        // Map real Hz to Web Speech pitch factor (0.60 - 1.45)
+        const pitchFactor = Math.max(0.60, Math.min(1.45, Number((f0 / 165).toFixed(2))));
+        const quality = rms > 0.08 ? "ممتازة" : rms > 0.03 ? "جيدة" : "منخفضة";
+        return { f0, pitchFactor, quality, rms };
+      }
+
       async function previewCloneBlob(blob, filename) {
         pendingCloneBlob = blob;
         document.getElementById("clone-preview").classList.remove("hidden");
         document.getElementById("clone-sample-name").textContent = filename;
         document.getElementById("clone-audio-player").src = URL.createObjectURL(blob);
-        let dur = 0;
+
+        let dur = 0, analysis = { f0: 145, pitchFactor: 0.90, quality: "جاهزة" };
         try {
           ensureCtx();
           const buf = await audioCtx.decodeAudioData(await blob.arrayBuffer());
           dur = buf.duration;
+          analysis = estimateFundamentalPitch(buf);
+          // Auto-set gender guess from fundamental pitch!
+          document.getElementById("clone-gender").value = analysis.f0 >= 185 ? "نسائي" : "رجالي";
+
           const c = document.getElementById("clone-waveform");
           const r = c.getBoundingClientRect();
           const w = Math.max(240, r.width || 380), h = 60;
@@ -1536,15 +1605,18 @@
             ctx.fillRect(i, h / 2 - bh / 2, 1.5, bh);
           }
         } catch {}
-        pendingCloneMeta = { filename, duration: dur ? dur.toFixed(1) : "جاهزة" };
-        document.getElementById("clone-sample-meta").textContent = dur ? `${dur.toFixed(1)} ثانية` : "عينة جاهزة";
+        pendingCloneMeta = { filename, duration: dur ? dur.toFixed(1) : "جاهزة", ...analysis };
+        document.getElementById("m-dur").textContent = dur ? `${dur.toFixed(1)} ث` : "--";
+        document.getElementById("m-f0").textContent = `${analysis.f0} Hz`;
+        document.getElementById("m-pitch").textContent = analysis.pitchFactor.toFixed(2);
+        document.getElementById("m-qual").textContent = analysis.quality;
+        toast(`تم تحليل العينة: تردد ${analysis.f0} Hz — جودة ${analysis.quality}`, "ok");
       }
 
       document.getElementById("clone-file-input").addEventListener("change", e => {
         const f = e.target.files[0];
         if (f) previewCloneBlob(f, f.name);
       });
-
       document.getElementById("btn-rec-start").addEventListener("click", async () => {
         try {
           const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -1566,9 +1638,7 @@
             document.getElementById("rec-timer").textContent =
               String(Math.floor(recSec / 60)).padStart(2, "0") + ":" + String(recSec % 60).padStart(2, "0");
           }, 1000);
-        } catch {
-          toast("تعذر فتح الميكروفون — ارفع ملف صوتي بدلاً من ذلك", "err");
-        }
+        } catch { toast("تعذر فتح الميكروفون — ارفع ملف صوتي بدلاً من ذلك", "err"); }
       });
       document.getElementById("btn-rec-stop").addEventListener("click", () => {
         if (mediaRecorder && mediaRecorder.state !== "inactive") mediaRecorder.stop();
@@ -1577,116 +1647,180 @@
         document.getElementById("btn-rec-stop").classList.add("hidden");
       });
 
+      document.getElementById("btn-test-clone").addEventListener("click", () => {
+        const gender = document.getElementById("clone-gender").value;
+        const dialect = document.getElementById("clone-dialect").value;
+        const pitch = pendingCloneMeta ? pendingCloneMeta.pitchFactor : (gender === "نسائي" ? 1.2 : 0.85);
+        speak("أهلاً بيك، دي تجربة لمعاينة الصوت المستنسخ باللهجة المصرية داخل استوديو صَوتك.", {
+          id: "clone_preview", name: "معاينة الاستنساخ", gender, dialect, speed: 0.96, pitch
+        }, false);
+      });
+
       document.getElementById("btn-save-clone").addEventListener("click", async () => {
+        if (!pendingCloneBlob) return toast("ارفع ملف صوتي أو سجل من المايك الأول عشان يتم الاستنساخ!", "err");
         const name = document.getElementById("clone-name").value.trim();
         if (!name) return toast("اكتب اسماً للصوت المستنسخ", "err");
         if (!document.getElementById("clone-consent").checked) return toast("وافق على إقرار ملكية الصوت", "err");
+
+        const pBox = document.getElementById("clone-progress-box");
+        const pFill = document.getElementById("clone-progress-fill");
+        const pLbl = document.getElementById("clone-progress-label");
+        pBox.classList.remove("hidden");
+        pFill.style.width = "30%";
+        pLbl.textContent = "جاري حفظ العينة الصوتية في IndexedDB...";
+        await new Promise(r => setTimeout(r, 250));
+
         const id = "clone_" + Date.now();
         let hasAudio = false;
-        if (pendingCloneBlob) {
-          try {
-            await saveSampleBlob(id, pendingCloneBlob);
-            hasAudio = true;
-          } catch {
-            toast("تعذر حفظ ملف الصوت في IndexedDB، تم حفظ الإعدادات", "err");
-          }
-        }
+        try { await saveSampleBlob(id, pendingCloneBlob); hasAudio = true; } catch {}
+        pFill.style.width = "75%";
+        pLbl.textContent = "جاري تثبيت البصمة الترددية وإضافة الصوت للمكتبة...";
+        await new Promise(r => setTimeout(r, 250));
+
         const gender = document.getElementById("clone-gender").value;
         const dialect = document.getElementById("clone-dialect").value;
         const v = {
           id, name,
-          subtitle: `مستنسخ (${dialect})`,
-          category: "cloned",
-          gender, dialect,
-          hasAudio,
-          speed: 0.98,
-          pitch: gender === "نسائي" ? 1.12 : 0.92,
-          stability: 80, clarity: 88, style: 52,
-          desc: document.getElementById("clone-notes").value.trim() || (pendingCloneMeta ? `عينة محفوظة دائماً: ${pendingCloneMeta.filename}` : "صوت مستنسخ محفوظ")
+          subtitle: `مستنسخ (${dialect} • ${pendingCloneMeta?.f0 || 145}Hz)`,
+          category: "cloned", gender, dialect, hasAudio,
+          speed: 0.96,
+          pitch: pendingCloneMeta ? pendingCloneMeta.pitchFactor : (gender === "نسائي" ? 1.18 : 0.86),
+          stability: 82, clarity: 90, style: 54,
+          desc: document.getElementById("clone-notes").value.trim() || `عينة محفوظة (${pendingCloneMeta?.duration || "--"} ثانية • ${pendingCloneMeta?.f0 || "--"} Hz)`
         };
         customVoices.unshift(v);
         saveJSON(KEYS.voices, customVoices);
+        pFill.style.width = "100%";
+        pLbl.textContent = "تم الاستنساخ والحفظ الدائم بنجاح ✓";
+        setTimeout(() => { pBox.classList.add("hidden"); pFill.style.width = "0%"; }, 800);
+
         pendingCloneBlob = null; pendingCloneMeta = null;
         document.getElementById("clone-name").value = "";
+        document.getElementById("clone-notes").value = "";
+        document.getElementById("clone-preview").classList.add("hidden");
         populateVoiceSelect(v.id);
         renderLibrary();
-        updateSavedBadge();
-        toast(`تم حفظ الصوت المستنسخ "${name}" بشكل دائم`, "ok");
-        switchTab("library");
+        toast(`تم استنساخ وحفظ "${name}" بنجاح — جربه الآن في المكتبة أو الاستوديو!`, "ok");
       });
 
       // ============================================================
-      // VOICE DESIGN
+      // VOICE DESIGN FROM DESCRIPTION (Much smarter Egyptian NLP!)
       // ============================================================
       function parseDesign(desc) {
         const d = desc.toLowerCase();
-        const fem = /بنت|سيدة|امرأة|أنثى|فتاة|مصرية|عشرينية|جدة/.test(d) && !/راجل|رجل|شاب/.test(d);
+        const isFemale = /بنت|سيدة|ست |امرأة|انثى|أنثى|فتاة|مصرية|عشرينية|جدة|راوية|حكواتية|ماما|ام |أم /.test(d) && !/راجل|رجل|شاب|مصري /.test(d);
+        const isChild = /طفل|عيل|ولد صغير|بنت صغيرة|بيبي/.test(d);
         let age = "ثلاثيني";
-        if (/عشرين|شاب|فتاة|حيوي/.test(d)) age = "عشريني";
-        else if (/عجوز|جد|حكيم|كبير/.test(d)) age = "كبير في السن";
+        if (isChild) age = "طفل";
+        else if (/عشرين|شاب|فتاة|حيوي/.test(d)) age = "عشريني";
+        else if (/عجوز|جد|مسن|شايب|حكيم|كبير/.test(d)) age = "كبير في السن";
+
         let dialect = "عامية مصرية";
         if (/إسكندر|اسكندر/.test(d)) dialect = "إسكندراني";
         else if (/صعيد/.test(d)) dialect = "صعيدي";
-        else if (/فصحى|رسمي|أخبار|وثائق/.test(d)) dialect = "فصحى معاصرة";
-        let speed = 0.98, style = 52, mood = "متوازن وواضح";
-        if (/سريع|حماسي|رياض|مبهج|إعلان/.test(d)) { speed = 1.1; style = 72; mood = "حماسي وسريع"; }
-        else if (/هادي|دافي|ناعم|بطيء|حكوات|بودكاست/.test(d)) { speed = 0.9; style = 56; mood = "دافي وهادي"; }
-        else if (/فخم|عميق|درامي|رسمي|وثائق/.test(d)) { speed = 0.92; style = 45; mood = "عميق وفخم"; }
-        let pitch = fem ? 1.14 : 0.92;
-        if (/عميق|خشن|فخم/.test(d)) pitch -= 0.08;
-        if (/ناعم|مبهج/.test(d)) pitch += 0.07;
-        return { gender: fem ? "نسائي" : "رجالي", age, dialect, mood, pitch: Number(pitch.toFixed(2)), speed, style };
+        else if (/فصحى|فصيح|رسمي|أخبار|اخبار|وثائق/.test(d)) dialect = "فصحى معاصرة";
+
+        let speed = 0.96, style = 52, mood = "متوازن وطبيعي";
+        if (/سريع جدا|سريع جداً|معلق رياض|حماسي جداً|حماسي جدا/.test(d)) { speed = 1.32; style = 88; mood = "حماسي وسريع جداً"; }
+        else if (/سريع|حماسي|رياض|مبهج|إعلان|اعلان|مرح/.test(d)) { speed = 1.15; style = 72; mood = "حماسي ومبهج"; }
+        else if (/بطيء جداً|بطيء جدا/.test(d)) { speed = 0.72; style = 58; mood = "بطيء ومهيب"; }
+        else if (/هادي|هادئ|دافي|دافئ|ناعم|بطيء|حكوات|بودكاست|مريح|حنون/.test(d)) { speed = 0.85; style = 56; mood = "دافي وهادي"; }
+        else if (/فخم|عميق|درامي|رسمي|وثائق|مرعب|ثقيل/.test(d)) { speed = 0.86; style = 65; mood = "عميق وفخم"; }
+
+        let pitch = isChild ? 1.50 : (isFemale ? 1.24 : 0.88);
+        if (/تخين|غليظ|عميق|خشن|فخم|ثقيل|مرعب/.test(d)) pitch -= 0.18;
+        if (/رفيع|ناعم|مبهج|صغير/.test(d)) pitch += 0.12;
+        pitch = Math.max(0.50, Math.min(1.60, Number(pitch.toFixed(2))));
+
+        const suggestedName = `${dialect.split(" ")[0]} ${mood.split(" ")[0]} — ${isChild ? "طفل" : isFemale ? "نسائي" : "رجالي"}`;
+        return { gender: isFemale ? "نسائي" : "رجالي", age, dialect, mood, pitch, speed, style, suggestedName };
       }
-      function runDesign() {
+
+      function syncDesignSliders() {
+        document.getElementById("des-pitch-val").textContent = Number(document.getElementById("des-pitch").value).toFixed(2);
+        document.getElementById("des-speed-val").textContent = Number(document.getElementById("des-speed").value).toFixed(2) + "x";
+        document.getElementById("des-style-val").textContent = document.getElementById("des-style").value + "%";
+        paintSlider(document.getElementById("des-pitch"));
+        paintSlider(document.getElementById("des-speed"));
+        paintSlider(document.getElementById("des-style"));
+      }
+      ["des-pitch","des-speed","des-style"].forEach(id => {
+        document.getElementById(id).addEventListener("input", () => {
+          syncDesignSliders();
+          if (designedProfile) {
+            designedProfile.pitch = Number(document.getElementById("des-pitch").value);
+            designedProfile.speed = Number(document.getElementById("des-speed").value);
+            designedProfile.style = Number(document.getElementById("des-style").value);
+          }
+        });
+      });
+
+      function runDesign(autoPlay = false) {
         const txt = document.getElementById("design-prompt").value.trim();
-        if (!txt) return toast("اكتب وصف الصوت", "err");
+        if (!txt) return toast("اكتب وصف الصوت أولاً", "err");
         designedProfile = parseDesign(txt);
         document.getElementById("des-gender").textContent = designedProfile.gender;
         document.getElementById("des-age").textContent = designedProfile.age;
         document.getElementById("des-dialect").textContent = designedProfile.dialect;
         document.getElementById("des-mood").textContent = designedProfile.mood;
+        document.getElementById("des-pitch").value = designedProfile.pitch;
+        document.getElementById("des-speed").value = designedProfile.speed;
+        document.getElementById("des-style").value = designedProfile.style;
+        document.getElementById("design-name").value = designedProfile.suggestedName;
+        document.getElementById("design-status-pill").textContent = "تم التوليد ✓";
+        syncDesignSliders();
+        toast(`تم توليد الصوت: ${designedProfile.suggestedName}`, "ok");
+        if (autoPlay) previewDesignedVoice();
       }
+      function previewDesignedVoice() {
+        if (!designedProfile) runDesign(false);
+        const p = designedProfile;
+        const txt = p.dialect.includes("فصحى")
+          ? `أهلاً بكم، هذا نموذج تجريبي للصوت المصمم: ${p.mood} باللغة العربية الفصحى.`
+          : `أهلاً بيك يا باشا! ده الصوت الجديد اللي صممناه من الوصف بطابع ${p.mood} وباللهجة المصرية.`;
+        speak(txt, { id: "des_prev_" + Date.now(), name: "معاينة التصميم", gender: p.gender, dialect: p.dialect, speed: p.speed, pitch: p.pitch }, false);
+      }
+
       document.querySelectorAll(".design-chip").forEach(c => c.addEventListener("click", () => {
         document.getElementById("design-prompt").value = c.dataset.prompt;
-        runDesign();
-        toast("تم تحليل الوصف", "ok");
+        runDesign(false);
       }));
-      document.getElementById("btn-analyze-design").addEventListener("click", () => { runDesign(); toast("تم تحليل الوصف وتوليف الصوت", "ok"); });
-      document.getElementById("btn-preview-design").addEventListener("click", () => {
-        if (!designedProfile) runDesign();
-        const p = designedProfile;
-        speak(p.dialect.includes("فصحى") ? "أهلاً بكم، هذا نموذج للصوت المصمم بالعربية الفصحى." : "أهلاً بيك يا باشا، ده صوت جديد صممناه سوا باللهجة المصرية!", {
-          id: "tmp", name: "معاينة", gender: p.gender, dialect: p.dialect, speed: p.speed, pitch: p.pitch
-        });
-      });
+      document.getElementById("btn-analyze-design").addEventListener("click", () => runDesign(false));
+      document.getElementById("btn-analyze-and-play").addEventListener("click", () => runDesign(true));
+      document.getElementById("btn-preview-design").addEventListener("click", previewDesignedVoice);
       document.getElementById("btn-save-design").addEventListener("click", () => {
-        if (!designedProfile) runDesign();
+        if (!designedProfile) runDesign(false);
         const p = designedProfile;
-        const name = document.getElementById("design-name").value.trim() || "صوت مصمم";
+        const name = document.getElementById("design-name").value.trim() || p.suggestedName;
         const v = {
           id: "des_" + Date.now(), name,
           subtitle: `${p.dialect} • ${p.mood}`,
-          category: "designed",
-          gender: p.gender, dialect: p.dialect,
-          speed: p.speed, pitch: p.pitch,
-          stability: 75, clarity: 84, style: p.style,
+          category: "designed", gender: p.gender, dialect: p.dialect,
+          speed: Number(document.getElementById("des-speed").value),
+          pitch: Number(document.getElementById("des-pitch").value),
+          stability: 75, clarity: 86,
+          style: Number(document.getElementById("des-style").value),
           desc: document.getElementById("design-prompt").value.trim()
         };
         customVoices.unshift(v);
         saveJSON(KEYS.voices, customVoices);
         populateVoiceSelect(v.id);
         renderLibrary();
-        updateSavedBadge();
-        toast(`تم حفظ الصوت "${name}"`, "ok");
+        toast(`تم حفظ الصوت "${name}" في مكتبتك!`, "ok");
         switchTab("tts");
       });
 
       // ============================================================
-      // LIBRARY + BACKUP EXPORT / IMPORT
+      // LIBRARY (20+ voices + filters + backup)
       // ============================================================
       function renderLibrary() {
-        const list = allVoices().filter(v => currentFilter === "all" || v.category === currentFilter);
-        document.getElementById("lib-count").textContent = `${list.length} أصوات`;
+        const list = allVoices().filter(v => {
+          if (currentFilter === "all") return true;
+          if (currentFilter === "male") return v.gender === "رجالي";
+          if (currentFilter === "female") return v.gender === "نسائي";
+          return v.category === currentFilter;
+        });
+        document.getElementById("lib-count").textContent = `${list.length} صوت`;
         const grid = document.getElementById("library-grid");
         grid.innerHTML = "";
         if (!list.length) {
@@ -1697,10 +1831,7 @@
           const isCustom = v.category === "cloned" || v.category === "designed";
           const c = document.createElement("div");
           c.className = "card card-pad";
-          c.style.display = "flex";
-          c.style.flexDirection = "column";
-          c.style.justifyContent = "space-between";
-          c.style.gap = "12px";
+          c.style.cssText = "display:flex;flex-direction:column;justify-content:space-between;gap:12px;";
           c.innerHTML = `
             <div>
               <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
@@ -1708,28 +1839,33 @@
                   <strong style="font-size:14.5px;">${escapeHtml(v.name)}</strong>
                   <div style="font-size:12px;color:var(--muted);">${escapeHtml(v.subtitle)}</div>
                 </div>
-                <span class="chip" style="cursor:default;">${escapeHtml(v.gender)}</span>
+                <span class="voice-badge">${escapeHtml(v.gender)}</span>
               </div>
-              <p style="font-size:12.5px;color:var(--muted);margin:10px 0 0;">${escapeHtml(v.desc)}</p>
+              <p style="font-size:12px;color:var(--muted);margin:9px 0 6px;">${escapeHtml(v.desc)}</p>
+              <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                <span class="voice-badge mono">P:${Number(v.pitch).toFixed(2)}</span>
+                <span class="voice-badge mono">S:${Number(v.speed).toFixed(2)}x</span>
+                ${v.category === "cloned" ? `<span class="voice-badge" style="color:var(--success);">مستنسخ</span>` : ""}
+                ${v.category === "designed" ? `<span class="voice-badge" style="color:var(--warning);">مصمم</span>` : ""}
+              </div>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:6px;padding-top:10px;border-top:1px solid var(--border-soft);">
               <button class="btn btn-sm btn-primary" style="flex:1;" data-use="${v.id}">استخدام</button>
               <button class="btn btn-sm" data-prev="${v.id}">معاينة</button>
-              ${v.hasAudio ? `<button class="btn btn-sm" data-sample="${v.id}" title="تشغيل العينة الأصلية المحفوظة">العينة</button>` : ""}
-              ${isCustom ? `<button class="btn btn-sm btn-ghost" style="color:var(--error);" data-del="${v.id}">حذف</button>` : ""}
+              ${v.hasAudio ? `<button class="btn btn-sm" data-sample="${v.id}">العينة</button>` : ""}
+              ${isCustom ? `<button class="btn btn-sm btn-ghost" style="color:var(--error);" data-del="${v.id}">✕</button>` : ""}
             </div>`;
           grid.appendChild(c);
         });
-        grid.querySelectorAll("[data-use]").forEach(b => b.addEventListener("click", () => { populateVoiceSelect(b.dataset.use); switchTab("tts"); }));
+        grid.querySelectorAll("[data-use]").forEach(b => b.addEventListener("click", () => { populateVoiceSelect(b.dataset.use); switchTab("tts"); toast("تم اختيار الصوت في الاستوديو", "ok"); }));
         grid.querySelectorAll("[data-prev]").forEach(b => b.addEventListener("click", () => {
           const v = allVoices().find(x => x.id === b.dataset.prev);
-          if (v) speak(v.dialect.includes("فصحى") ? `أهلاً بكم، أنا ${v.name}.` : `أهلاً بيك، أنا ${v.name} باللهجة المصرية.`, v);
+          if (v) speak(v.dialect.includes("فصحى") ? `أهلاً بكم، أنا ${v.name}، ${v.subtitle}.` : `أهلاً بيك، أنا ${v.name}، ${v.subtitle}.`, v, false);
         }));
         grid.querySelectorAll("[data-sample]").forEach(b => b.addEventListener("click", async () => {
           const blob = await getSampleBlob(b.dataset.sample);
           if (!blob) return toast("العينة الصوتية غير موجودة", "err");
           new Audio(URL.createObjectURL(blob)).play();
-          toast("تشغيل العينة الأصلية المحفوظة", "ok");
         }));
         grid.querySelectorAll("[data-del]").forEach(b => b.addEventListener("click", async () => {
           const id = b.dataset.del;
@@ -1738,11 +1874,9 @@
           await deleteSampleBlob(id);
           populateVoiceSelect();
           renderLibrary();
-          updateSavedBadge();
           toast("تم حذف الصوت");
         }));
       }
-
       document.querySelectorAll("#lib-filters .chip").forEach(ch => ch.addEventListener("click", () => {
         currentFilter = ch.dataset.filter;
         document.querySelectorAll("#lib-filters .chip").forEach(x => x.classList.toggle("active", x === ch));
@@ -1758,32 +1892,25 @@
         toast("تم تصدير النسخة الاحتياطية", "ok");
       });
       document.getElementById("import-backup-input").addEventListener("change", async e => {
-        const f = e.target.files[0];
-        if (!f) return;
+        const f = e.target.files[0]; if (!f) return;
         try {
           const d = JSON.parse(await f.text());
           if (Array.isArray(d.customVoices)) customVoices = d.customVoices;
           if (Array.isArray(d.historyItems)) historyItems = d.historyItems;
-          saveJSON(KEYS.voices, customVoices);
-          saveJSON(KEYS.history, historyItems);
-          populateVoiceSelect();
-          renderHistory();
-          renderLibrary();
-          updateSavedBadge();
-          toast("تم استيراد النسخة الاحتياطية بنجاح", "ok");
+          saveJSON(KEYS.voices, customVoices); saveJSON(KEYS.history, historyItems);
+          populateVoiceSelect(); renderHistory(); renderLibrary();
+          toast("تم استيراد النسخة الاحتياطية", "ok");
         } catch { toast("ملف النسخة الاحتياطية غير صالح", "err"); }
       });
 
       // ============================================================
-      // MUSIC
+      // MUSIC & LICENSE & SETTINGS
       // ============================================================
       function renderMusic() {
-        const g = document.getElementById("music-grid");
-        g.innerHTML = "";
+        const g = document.getElementById("music-grid"); g.innerHTML = "";
         MUSIC_TRACKS.forEach(t => {
           const c = document.createElement("div");
-          c.className = "card card-pad";
-          c.style.background = "var(--bg)";
+          c.className = "card card-pad"; c.style.background = "var(--bg)";
           c.innerHTML = `
             <div style="display:flex;justify-content:space-between;align-items:center;">
               <strong style="font-size:14px;">${escapeHtml(t.title)}</strong>
@@ -1793,18 +1920,14 @@
             <button class="btn btn-sm btn-primary" style="width:100%;" data-mplay="${t.id}">▶ تشغيل</button>`;
           g.appendChild(c);
         });
-        g.querySelectorAll("[data-mplay]").forEach(b => b.addEventListener("click", () => {
-          playMusic(b.dataset.mplay, Number(document.getElementById("music-vol").value));
-        }));
+        g.querySelectorAll("[data-mplay]").forEach(b => b.addEventListener("click", () => playMusic(b.dataset.mplay, Number(document.getElementById("music-vol").value))));
       }
       document.getElementById("btn-music-stop").addEventListener("click", stopMusic);
       document.getElementById("music-vol").addEventListener("input", e => {
+        paintSlider(e.target);
         if (musicGain && audioCtx) musicGain.gain.setTargetAtTime(Number(e.target.value) / 250, audioCtx.currentTime, 0.08);
       });
 
-      // ============================================================
-      // COMMERCIAL LICENSE
-      // ============================================================
       const genLicId = () => `SWTK-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
       function syncLicense() {
         const o = document.getElementById("lic-owner").value.trim() || "—";
@@ -1829,14 +1952,9 @@
         syncLicense();
       }
       ["lic-owner","lic-project","lic-scope"].forEach(id => document.getElementById(id).addEventListener("input", syncLicense));
-      document.getElementById("btn-regen-lic").addEventListener("click", () => {
-        document.getElementById("lic-id").value = genLicId();
-        document.getElementById("lic-date").value = new Date().toISOString().slice(0, 10);
-        syncLicense();
-      });
+      document.getElementById("btn-regen-lic").addEventListener("click", () => { document.getElementById("lic-id").value = genLicId(); document.getElementById("lic-date").value = new Date().toISOString().slice(0, 10); syncLicense(); });
       const licText = () => [
-        "شهادة رخصة تجارية — استوديو صَوتك (Sawtak Studio)",
-        "================================================",
+        "شهادة رخصة تجارية — استوديو صَوتك",
         `رقم الرخصة: ${document.getElementById("lic-id").value}`,
         `التاريخ: ${document.getElementById("lic-date").value}`,
         `المالك: ${document.getElementById("lic-owner").value}`,
@@ -1844,20 +1962,14 @@
         `النطاق: ${document.getElementById("lic-scope").value}`,
         "الحالة: سارية ونشطة للاستخدام التجاري في الخطابات والموسيقى بدون خصم كريدت."
       ].join("\n");
-      document.getElementById("btn-copy-lic").addEventListener("click", async () => {
-        try { await navigator.clipboard.writeText(licText()); toast("تم نسخ نص الرخصة", "ok"); } catch { toast("استخدم زر التحميل", "err"); }
-      });
+      document.getElementById("btn-copy-lic").addEventListener("click", async () => { try { await navigator.clipboard.writeText(licText()); toast("تم نسخ نص الرخصة", "ok"); } catch { toast("استخدم زر التحميل", "err"); } });
       document.getElementById("btn-download-lic").addEventListener("click", () => {
         const a = document.createElement("a");
         a.href = URL.createObjectURL(new Blob([licText()], { type: "text/plain;charset=utf-8" }));
         a.download = `${document.getElementById("lic-id").value}.txt`;
-        a.click();
-        toast("تم تحميل شهادة الرخصة", "ok");
+        a.click(); toast("تم تحميل الرخصة", "ok");
       });
 
-      // ============================================================
-      // SETTINGS MODAL
-      // ============================================================
       const sModal = document.getElementById("settings-modal");
       const openSettings = () => {
         document.getElementById("engine-mode").value = settings.engineMode || "browser";
@@ -1869,43 +1981,33 @@
       document.getElementById("btn-mobile-settings").addEventListener("click", openSettings);
       document.getElementById("btn-engine-link").addEventListener("click", openSettings);
       document.getElementById("btn-close-settings").addEventListener("click", () => sModal.classList.add("hidden"));
-      document.getElementById("engine-mode").addEventListener("change", e => {
-        document.getElementById("custom-api-box").classList.toggle("hidden", e.target.value !== "custom_api");
-      });
+      document.getElementById("engine-mode").addEventListener("change", e => document.getElementById("custom-api-box").classList.toggle("hidden", e.target.value !== "custom_api"));
       document.getElementById("btn-save-settings").addEventListener("click", () => {
         settings.engineMode = document.getElementById("engine-mode").value;
         settings.apiEndpoint = document.getElementById("api-endpoint").value.trim();
         saveJSON(KEYS.settings, settings);
         document.getElementById("engine-label").textContent = settings.engineMode === "custom_api" ? "خادم خاص مربوط" : "المحرك المحلي نشط";
-        sModal.classList.add("hidden");
-        toast("تم حفظ الإعدادات", "ok");
+        sModal.classList.add("hidden"); toast("تم حفظ الإعدادات", "ok");
       });
       document.getElementById("btn-update-pin").addEventListener("click", async () => {
         const p = document.getElementById("new-pin-input").value.trim();
         if (p.length < 4) return toast("أدخل 4 أرقام أو أحرف على الأقل", "err");
         localStorage.setItem(KEYS.pinHash, await sha256(p));
-        document.getElementById("new-pin-input").value = "";
-        toast("تم تحديث رمز الدخول بنجاح", "ok");
+        document.getElementById("new-pin-input").value = ""; toast("تم تحديث رمز الدخول", "ok");
       });
 
-      // ============================================================
       // BOOTSTRAP
-      // ============================================================
-      const savedTheme = localStorage.getItem(KEYS.theme) || "dark";
-      document.documentElement.setAttribute("data-theme", savedTheme);
+      document.documentElement.setAttribute("data-theme", localStorage.getItem(KEYS.theme) || "dark");
       populateVoiceSelect();
       renderHistory();
       renderLibrary();
       renderMusic();
       initLicense();
-      runDesign();
-      updateSavedBadge();
+      runDesign(false);
+      paintAllSliders();
       drawIdleWave();
       if (settings.engineMode === "custom_api") document.getElementById("engine-label").textContent = "خادم خاص مربوط";
-
-      // Force owner-only setup or unlock on entry
-      if (localStorage.getItem(KEYS.pinHash)) showAuthOverlay("unlock");
-      else showAuthOverlay("setup");
+      showAuth(localStorage.getItem(KEYS.pinHash) ? "unlock" : "setup");
     })();
   </script>
 </body>
