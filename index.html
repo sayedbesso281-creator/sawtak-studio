@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>صَوتك | استوديو الصوت المصري الخاص</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f5f5f5'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='34' fill='%230b0c10'%3E%D8%B5%3C/text%3E%3C/svg%3E" />
   <meta name="description" content="استوديو صوتي عربي خاص شبيه بـ ElevenLabs بدون خصم كريدت، يضم 20 صوتاً عربياً ومصرياً، استنساخ صوت بتحليل تردد حقيقي وحفظ دائم، إنشاء الصوت من الوصف، موسيقى خلفية، ورخصة تجارية للخطابات والموسيقى." />
   <style>
     :root {
@@ -190,6 +191,7 @@
       padding: 7px 4px; border-radius: 9px;
       border: 1px solid var(--border); background: var(--card);
       font-size: 12px; font-weight: 600; cursor: pointer;
+      white-space: nowrap;
       transition: all 0.15s;
     }
     .preset-btn:hover { background: var(--accent); }
@@ -339,7 +341,8 @@
       background: var(--card); border: 1px solid var(--border);
       border-radius: 16px; box-shadow: var(--shadow); overflow: hidden;
     }
-    .toast-wrap { position: fixed; bottom: 18px; left: 18px; z-index: 90; display: flex; flex-direction: column; gap: 8px; }
+    #auth-pin::placeholder { letter-spacing: 0; font-size: 13px; }
+    .toast-wrap { position: fixed; bottom: 18px; right: 18px; z-index: 90; display: flex; flex-direction: column; gap: 8px; max-width: 340px; }
     .toast {
       background: var(--card); border: 1px solid var(--border); color: var(--text);
       padding: 10px 15px; border-radius: 10px; font-size: 12.5px; box-shadow: var(--shadow);
@@ -570,7 +573,7 @@
                     <button class="preset-btn active" data-preset="natural">طبيعي</button>
                     <button class="preset-btn" data-preset="calm">هادي</button>
                     <button class="preset-btn" data-preset="energetic">حماسي</button>
-                    <button class="preset-btn" data-preset="deep">فخم عميق</button>
+                    <button class="preset-btn" data-preset="deep">فخم</button>
                   </div>
                 </div>
 
@@ -583,14 +586,14 @@
                         <span>السرعة (Speed)</span>
                         <span id="val-speed" class="slider-val">1.00x</span>
                       </div>
-                      <input id="ctrl-speed" class="studio-range" type="range" min="0.55" max="1.65" step="0.05" value="1.0" />
+                      <input id="ctrl-speed" class="studio-range" type="range" min="0.55" max="1.65" step="0.01" value="1.0" />
                     </div>
                     <div class="slider-item">
                       <div class="slider-label-row">
                         <span>طبقة الصوت (Pitch)</span>
                         <span id="val-pitch" class="slider-val">1.00</span>
                       </div>
-                      <input id="ctrl-pitch" class="studio-range" type="range" min="0.50" max="1.60" step="0.05" value="1.0" />
+                      <input id="ctrl-pitch" class="studio-range" type="range" min="0.50" max="1.60" step="0.01" value="1.0" />
                     </div>
                     <div class="slider-item">
                       <div class="slider-label-row">
@@ -1722,10 +1725,10 @@
 
         let speed = 0.96, style = 52, mood = "متوازن وطبيعي";
         if (/سريع جدا|سريع جداً|معلق رياض|حماسي جداً|حماسي جدا/.test(d)) { speed = 1.32; style = 88; mood = "حماسي وسريع جداً"; }
-        else if (/سريع|حماسي|رياض|مبهج|إعلان|اعلان|مرح/.test(d)) { speed = 1.15; style = 72; mood = "حماسي ومبهج"; }
         else if (/بطيء جداً|بطيء جدا/.test(d)) { speed = 0.72; style = 58; mood = "بطيء ومهيب"; }
-        else if (/هادي|هادئ|دافي|دافئ|ناعم|بطيء|حكوات|بودكاست|مريح|حنون/.test(d)) { speed = 0.85; style = 56; mood = "دافي وهادي"; }
         else if (/فخم|عميق|درامي|رسمي|وثائق|مرعب|ثقيل/.test(d)) { speed = 0.86; style = 65; mood = "عميق وفخم"; }
+        else if (/هادي|هادئ|دافي|دافئ|ناعم|بطيء|حكوات|بودكاست|مريح|حنون/.test(d)) { speed = 0.85; style = 56; mood = "دافي وهادي"; }
+        else if (/سريع|حماسي|رياض|مبهج|إعلان|اعلان|مرح/.test(d)) { speed = 1.15; style = 72; mood = "حماسي ومبهج"; }
 
         let pitch = isChild ? 1.50 : (isFemale ? 1.24 : 0.88);
         if (/تخين|غليظ|عميق|خشن|فخم|ثقيل|مرعب/.test(d)) pitch -= 0.18;
@@ -1755,9 +1758,9 @@
         });
       });
 
-      function runDesign(autoPlay = false) {
+      function runDesign(autoPlay = false, silent = false) {
         const txt = document.getElementById("design-prompt").value.trim();
-        if (!txt) return toast("اكتب وصف الصوت أولاً", "err");
+        if (!txt) { if (!silent) toast("اكتب وصف الصوت أولاً", "err"); return; }
         designedProfile = parseDesign(txt);
         document.getElementById("des-gender").textContent = designedProfile.gender;
         document.getElementById("des-age").textContent = designedProfile.age;
@@ -1769,7 +1772,7 @@
         document.getElementById("design-name").value = designedProfile.suggestedName;
         document.getElementById("design-status-pill").textContent = "تم التوليد ✓";
         syncDesignSliders();
-        toast(`تم توليد الصوت: ${designedProfile.suggestedName}`, "ok");
+        if (!silent) toast(`تم توليد الصوت: ${designedProfile.suggestedName}`, "ok");
         if (autoPlay) previewDesignedVoice();
       }
       function previewDesignedVoice() {
@@ -1818,6 +1821,8 @@
           if (currentFilter === "all") return true;
           if (currentFilter === "male") return v.gender === "رجالي";
           if (currentFilter === "female") return v.gender === "نسائي";
+          if (currentFilter === "egyptian") return v.category === "egyptian" || /مصري|عامية|إسكندر|صعيد/.test(v.dialect || "");
+          if (currentFilter === "msa") return v.category === "msa" || /فصحى/.test(v.dialect || "");
           return v.category === currentFilter;
         });
         document.getElementById("lib-count").textContent = `${list.length} صوت`;
@@ -2003,7 +2008,7 @@
       renderLibrary();
       renderMusic();
       initLicense();
-      runDesign(false);
+      runDesign(false, true);
       paintAllSliders();
       drawIdleWave();
       if (settings.engineMode === "custom_api") document.getElementById("engine-label").textContent = "خادم خاص مربوط";
