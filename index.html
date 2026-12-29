@@ -1,0 +1,1912 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صَوتك | استوديو الصوت المصري الخاص</title>
+  <meta name="description" content="استوديو صوتي عربي خاص شبيه بـ ElevenLabs بدون خصم كريدت، مخصص للهجة المصرية والفصحى، مع استنساخ الصوت بحفظ دائم، إنشاء الصوت من الوصف، موسيقى خلفية ورخصة تجارية للخطابات والموسيقى." />
+  <style>
+    :root {
+      --bg: #0c0d10;
+      --surface: #13151a;
+      --card: #171a21;
+      --card-2: #1d212a;
+      --border: #2a2f3a;
+      --border-soft: #222630;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --placeholder: #6b7280;
+      --primary: #f5f5f5;
+      --primary-fg: #0c0d10;
+      --accent: #222733;
+      --success: #10b981;
+      --error: #ef4444;
+      --warning: #f59e0b;
+      --brand: #e2e8f0;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+      --radius: 14px;
+    }
+    [data-theme="light"] {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --card: #ffffff;
+      --card-2: #f1f3f6;
+      --border: #d9dde5;
+      --border-soft: #e6e9ef;
+      --text: #111318;
+      --muted: #5a6270;
+      --placeholder: #8a93a3;
+      --primary: #111318;
+      --primary-fg: #ffffff;
+      --accent: #eceff4;
+      --success: #059669;
+      --error: #dc2626;
+      --warning: #d97706;
+      --brand: #111318;
+      --shadow: 0 10px 28px rgba(17, 19, 24, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", "Tahoma", "Noto Sans Arabic", "Cairo", system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+
+    /* Shell Layout */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+      max-width: 1480px;
+      margin: 0 auto;
+    }
+    .sidebar {
+      width: 268px;
+      flex-shrink: 0;
+      background: var(--surface);
+      border-left: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 18px 18px 16px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+    .logo-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--primary);
+      color: var(--primary-fg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 19px;
+      flex-shrink: 0;
+    }
+    .brand-title { font-size: 16px; font-weight: 700; margin: 0; line-height: 1.2; }
+    .brand-sub { font-size: 12px; color: var(--muted); margin: 2px 0 0; }
+
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 12px;
+      overflow-x: auto;
+    }
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: right;
+      white-space: nowrap;
+      transition: background 0.16s, color 0.16s, border-color 0.16s;
+    }
+    .nav-btn:hover { background: var(--accent); color: var(--text); }
+    .nav-btn.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      font-weight: 600;
+    }
+    .nav-btn svg { width: 17px; height: 17px; flex-shrink: 0; }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 12px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .credit-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12px;
+    }
+    .credit-row { display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
+    .credit-bar {
+      height: 5px;
+      background: var(--accent);
+      border-radius: 99px;
+      margin: 8px 0 6px;
+      overflow: hidden;
+    }
+    .credit-bar-fill { height: 100%; width: 100%; background: var(--success); border-radius: 99px; }
+    .credit-note { color: var(--muted); font-size: 11.5px; margin: 0; }
+
+    /* Main Area */
+    .main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 24px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .topbar h2 { margin: 0; font-size: 17px; font-weight: 700; }
+    .topbar p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+    .topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 99px; background: var(--muted); display: inline-block; }
+    .dot.ok { background: var(--success); }
+    .dot.rec { background: var(--error); animation: pulse 1.2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+    .workspace {
+      flex: 1;
+      padding: 20px 24px 36px;
+    }
+
+    /* Cards & Grids */
+    .grid-tts {
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(290px, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(280px, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .card-pad { padding: 18px; }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-soft);
+      font-size: 12.5px;
+    }
+    .card-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      border-top: 1px solid var(--border-soft);
+      background: var(--surface);
+    }
+
+    /* Inputs & Controls */
+    textarea.editor {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 16px;
+      font-size: 15.5px;
+      line-height: 1.75;
+      resize: vertical;
+      min-height: 170px;
+      outline: none;
+    }
+    textarea.editor::placeholder { color: var(--placeholder); }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 13px; }
+    .field label { font-size: 12px; color: var(--muted); font-weight: 500; }
+    .input, .select, .textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--primary); }
+    .slider-row { margin-bottom: 12px; }
+    .slider-head { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
+    input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      cursor: pointer;
+      transition: opacity 0.15s, background 0.15s;
+    }
+    .btn:hover { background: var(--accent); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { opacity: 0.9; background: var(--primary); }
+    .btn-danger {
+      background: var(--error);
+      color: #fff;
+      border-color: var(--error);
+    }
+    .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
+    .btn-ghost { background: transparent; border-color: transparent; color: var(--muted); }
+    .btn-ghost:hover { color: var(--text); background: var(--accent); }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 16px 12px; border-top: 1px solid var(--border-soft); align-items: center; }
+    .chip {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 12px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .chip:hover { background: var(--accent); }
+    .chip.active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+
+    /* Waveform & Dropzone */
+    canvas.wave {
+      width: 100%;
+      height: 76px;
+      display: block;
+      background: var(--bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+    }
+    .dropzone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      padding: 26px 18px;
+      background: var(--bg);
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .dropzone:hover { border-color: var(--primary); }
+
+    .history-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg);
+      border-radius: 10px;
+    }
+    .history-text {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 460px;
+    }
+
+    /* Certificate */
+    .cert-box {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .cert-inner {
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin: 16px 0;
+    }
+    .cert-perk {
+      background: var(--bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 11px;
+      font-size: 12.5px;
+      display: flex;
+      gap: 8px;
+    }
+
+    /* Overlay & Modal */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(8, 10, 14, 0.92);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .toast-wrap {
+      position: fixed;
+      bottom: 18px;
+      left: 18px;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .toast {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      box-shadow: var(--shadow);
+    }
+    .toast.ok { border-color: var(--success); }
+    .toast.err { border-color: var(--error); }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .app-shell { flex-direction: column; }
+      .sidebar {
+        width: 100%;
+        border-left: none;
+        border-bottom: 1px solid var(--border-soft);
+      }
+      .nav {
+        flex-direction: row;
+        padding: 8px 12px;
+      }
+      .nav-btn { width: auto; padding: 8px 12px; font-size: 12.5px; }
+      .sidebar-footer { display: none; }
+      .grid-tts, .grid-2 { grid-template-columns: 1fr; }
+      .topbar, .workspace { padding: 14px 16px; }
+      .history-text { max-width: 240px; }
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #license-print-area, #license-print-area * { visibility: visible; }
+      #license-print-area {
+        position: fixed;
+        inset: 0;
+        background: #fff !important;
+        color: #111 !important;
+        padding: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Private Owner Access Lock / Setup Screen -->
+  <div id="auth-overlay" class="overlay hidden">
+    <div class="modal-card" style="max-width: 390px; padding: 26px; text-align: center;">
+      <div class="logo-mark" style="margin: 0 auto 12px; width: 48px; height: 48px; font-size: 23px;">ص</div>
+      <h2 id="auth-title" style="margin: 0; font-size: 19px;">استوديو صَوتك الخاص</h2>
+      <p id="auth-subtitle" style="margin: 6px 0 18px; font-size: 12.5px; color: var(--muted);">
+        هذا الاستوديو محمي للاستخدام الشخصي لك فقط.
+      </p>
+      <input id="auth-pin" type="password" inputmode="numeric" maxlength="12" placeholder="أدخل رمز الدخول الخاص بك"
+        class="input mono" style="text-align: center; font-size: 16px; letter-spacing: 3px; padding: 12px;" />
+      <p id="auth-error" class="hidden" style="color: var(--error); font-size: 12px; margin: 8px 0 0;"></p>
+      <button id="auth-submit" class="btn btn-primary" style="width: 100%; margin-top: 14px; padding: 11px;">
+        دخول للاستوديو
+      </button>
+      <p style="margin: 12px 0 0; font-size: 11.5px; color: var(--muted);">
+        تُحفظ تسجيلاتك وأصواتك المستنسخة محلياً داخل جهازك (<span class="mono">IndexedDB</span>) بخصوصية كاملة.
+      </p>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-left">
+          <div class="logo-mark">ص</div>
+          <div>
+            <h1 class="brand-title">صَوتك</h1>
+            <p class="brand-sub">استوديو الصوت المصري الخاص</p>
+          </div>
+        </div>
+        <button id="btn-theme-toggle" class="btn btn-sm btn-ghost" title="تبديل المظهر">◐</button>
+      </div>
+
+      <nav class="nav" id="main-nav">
+        <button class="nav-btn active" data-tab="tts">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          تحويل النص إلى صوت
+        </button>
+        <button class="nav-btn" data-tab="clone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          استنساخ الصوت
+        </button>
+        <button class="nav-btn" data-tab="design">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+          إنشاء الصوت من الوصف
+        </button>
+        <button class="nav-btn" data-tab="library">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          مكتبة الأصوات المحفوظة
+        </button>
+        <button class="nav-btn" data-tab="music">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          الموسيقى والمؤثرات
+        </button>
+        <button class="nav-btn" data-tab="license">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          الرخصة التجارية
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="credit-card">
+          <div class="credit-row">
+            <span>الرصيد المتاح</span>
+            <span class="mono" style="color: var(--success);">غير محدود ∞</span>
+          </div>
+          <div class="credit-bar"><div class="credit-bar-fill"></div></div>
+          <p class="credit-note">وضع المالك الخاص — بدون خصم كريدت</p>
+        </div>
+        <button id="btn-open-settings" class="btn btn-sm" style="width: 100%;">محرك الصوت والخصوصية</button>
+        <button id="btn-lock-now" class="btn btn-sm btn-ghost" style="width: 100%;">قفل الاستوديو الآن</button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h2 id="page-title">استوديو تحويل النص إلى صوت</h2>
+          <p id="page-sub">مخصص للعربية بطلاقة — مع أولوية كاملة للهجة المصرية</p>
+        </div>
+        <div class="topbar-actions">
+          <span class="status-chip"><span class="dot ok"></span><span id="engine-label">المحرك المحلي نشط</span></span>
+          <span class="status-chip"><span id="saved-count-chip">حفظ دائم ∞</span></span>
+          <button id="btn-mobile-settings" class="btn btn-sm hidden">الإعدادات</button>
+        </div>
+      </header>
+
+      <div class="workspace">
+
+        <!-- TAB 1: TTS -->
+        <section id="tab-tts" class="tab-panel">
+          <div class="grid-tts">
+            <div style="display: flex; flex-direction: column; gap: 16px; min-width: 0;">
+              <div class="card">
+                <div class="card-head">
+                  <div>
+                    <strong>النص العربي</strong>
+                    <span style="color: var(--muted); margin: 0 6px;">•</span>
+                    <span id="dialect-badge" style="color: var(--success); font-weight: 600;">عامية مصرية طبيعية</span>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 10px;">
+                    <button id="btn-clear-text" class="btn-ghost" style="border:0; cursor:pointer; font-size:12px;">مسح النص</button>
+                    <span id="char-count" class="mono" style="color: var(--muted);">0 حرف / ∞</span>
+                  </div>
+                </div>
+                <textarea id="tts-input" class="editor" dir="rtl" placeholder="اكتب هنا باللهجة المصرية أو العربية الفصحى...">أهلاً بيك يا سيدي في استوديو صَوتك الخاص! هنا كل الأصوات اللي بتستنسخها وتولدها بتتحفظ تلقائياً عندك، وتقدر تحول أي نص لصوت مصري طليق بدون ما أي كريدت يخلص، ومعاك رخصة تجارية كاملة للخطابات والموسيقى.</textarea>
+                <div class="chips">
+                  <span style="font-size: 12px; color: var(--muted);">نصوص سريعة:</span>
+                  <button class="chip sample-btn" data-text="يا سلام على الجمال ده! النهارده جبنالكم عرض جامد جداً هيفرق معاكم في الشغل والنتيجة.">إعلان مصري</button>
+                  <button class="chip sample-btn" data-text="أهلاً بيكم في حلقة جديدة من البودكاست بتاعنا. اقعد استريح واعمل كوباية الشاي وتعالى نحكي بهدوء.">بودكاست مصري</button>
+                  <button class="chip sample-btn" data-text="كان يا ما كان في قلب القاهرة القديمة، في ليلة هادية وصوت النيل بيجري تحت الكوبري، بدأت حكايتنا.">حكواتي</button>
+                  <button class="chip sample-btn" data-text="نرحب بكم في هذا التقرير الصوتي الرسمي، حيث نستعرض أحدث تطورات تقنيات الصوت العربي.">فصحى إخبارية</button>
+                </div>
+                <div class="card-foot">
+                  <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <button id="btn-generate-tts" class="btn btn-primary">▶ توليد وتشغيل وحفظ</button>
+                    <button id="btn-stop-tts" class="btn hidden">■ إيقاف</button>
+                  </div>
+                  <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <button id="btn-save-history" class="btn btn-sm">حفظ في السجل</button>
+                    <button id="btn-jump-license" class="btn btn-sm">شهادة الرخصة التجارية</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card card-pad">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 12.5px;">
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <span id="play-dot" class="dot"></span>
+                    <strong id="play-status">جاهز للتوليد</strong>
+                  </div>
+                  <span id="active-voice-label" style="color: var(--muted);">الصوت: طارق — مصري إذاعي</span>
+                </div>
+                <canvas id="tts-waveform" class="wave"></canvas>
+                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 8px; font-size: 11.5px; color: var(--muted);">
+                  <span id="browser-voice-info">جاري فحص الأصوات العربية المتاحة على جهازك...</span>
+                  <button id="btn-engine-link" style="background:none;border:0;color:var(--text);text-decoration:underline;cursor:pointer;font-size:11.5px;">ربط خادم XTTS-v2 للاستنساخ العصبي</button>
+                </div>
+              </div>
+
+              <div class="card card-pad">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                  <strong style="font-size: 14px;">سجل التوليدات المحفوظة</strong>
+                  <button id="btn-clear-history" class="btn btn-sm btn-ghost">مسح السجل</button>
+                </div>
+                <div id="history-list" style="display: flex; flex-direction: column; gap: 8px;"></div>
+              </div>
+            </div>
+
+            <!-- Controls Sidebar -->
+            <div class="card card-pad">
+              <h3 style="margin: 0 0 14px; font-size: 14.5px; border-bottom: 1px solid var(--border-soft); padding-bottom: 10px;">إعدادات الصوت واللهجة</h3>
+              <div class="field">
+                <label for="voice-select">الصوت (عربي فقط + أصواتك المستنسخة)</label>
+                <select id="voice-select" class="select"></select>
+              </div>
+              <div class="field">
+                <label for="dialect-select">اللهجة والأسلوب</label>
+                <select id="dialect-select" class="select">
+                  <option value="عامية مصرية طبيعية">عامية مصرية طبيعية (القاهرة)</option>
+                  <option value="مصري إذاعي وإعلانات">مصري إذاعي وفخم (إعلانات)</option>
+                  <option value="مصري شبابي وحماسي">مصري شبابي وحماسي</option>
+                  <option value="مصري حكواتي وبودكاست">مصري حكواتي ودافي (بودكاست)</option>
+                  <option value="مصري درامي وسينمائي">مصري درامي وسينمائي</option>
+                  <option value="إسكندراني أصيل">إسكندراني أصيل</option>
+                  <option value="فصحى عربية إخبارية">فصحى عربية معاصرة (إخباري)</option>
+                </select>
+              </div>
+              <div class="slider-row">
+                <div class="slider-head"><span>السرعة (Speed)</span><span id="val-speed" class="mono">1.00x</span></div>
+                <input id="ctrl-speed" type="range" min="0.6" max="1.5" step="0.05" value="1.0" />
+              </div>
+              <div class="slider-row">
+                <div class="slider-head"><span>طبقة الصوت (Pitch)</span><span id="val-pitch" class="mono">1.00</span></div>
+                <input id="ctrl-pitch" type="range" min="0.6" max="1.4" step="0.05" value="1.0" />
+              </div>
+              <div class="slider-row">
+                <div class="slider-head"><span>الاستقرار (Stability)</span><span id="val-stability" class="mono">75%</span></div>
+                <input id="ctrl-stability" type="range" min="0" max="100" value="75" />
+              </div>
+              <div class="slider-row">
+                <div class="slider-head"><span>الوضوح (Clarity)</span><span id="val-clarity" class="mono">84%</span></div>
+                <input id="ctrl-clarity" type="range" min="0" max="100" value="84" />
+              </div>
+              <div class="slider-row">
+                <div class="slider-head"><span>التعبير والإحساس (Style)</span><span id="val-style" class="mono">50%</span></div>
+                <input id="ctrl-style" type="range" min="0" max="100" value="50" />
+              </div>
+
+              <div style="border-top: 1px solid var(--border-soft); padding-top: 13px; margin-top: 10px;">
+                <div class="field">
+                  <label for="bgm-select">موسيقى خلفية مدمجة (مرخصة تجارياً)</label>
+                  <select id="bgm-select" class="select">
+                    <option value="none">بدون موسيقى خلفية</option>
+                    <option value="podcast">هدوء البودكاست</option>
+                    <option value="oud">نغم شرقي (عود دافي)</option>
+                    <option value="cinematic">نبض سينمائي إخباري</option>
+                    <option value="lofi">لو-فاي القهوة</option>
+                  </select>
+                </div>
+                <div class="slider-row">
+                  <div class="slider-head"><span>مستوى الموسيقى</span><span id="val-bgm-vol" class="mono">25%</span></div>
+                  <input id="ctrl-bgm-vol" type="range" min="0" max="80" value="25" />
+                </div>
+              </div>
+              <button id="btn-reset-controls" class="btn btn-sm" style="width: 100%; margin-top: 6px;">إعادة الضبط الافتراضي</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: VOICE CLONING (Persistent IndexedDB audio blobs!) -->
+        <section id="tab-clone" class="tab-panel hidden">
+          <div class="grid-2">
+            <div class="card card-pad">
+              <h3 style="margin: 0 0 6px; font-size: 16px;">استنساخ الصوت (حفظ دائم للتسجيلات)</h3>
+              <p style="margin: 0 0 16px; font-size: 12.5px; color: var(--muted);">ارفع عينة صوتية أو سجل من الميكروفون مباشرة. يتم حفظ <strong>ملف الصوت الأصلي نفسه</strong> داخل جهازك في قاعدة بيانات <span class="mono">IndexedDB</span> عشان يفضل موجود بعد ما تقفل وتفتح الموقع.</p>
+
+              <label class="dropzone" for="clone-file-input">
+                <strong style="font-size: 14px;">اضغط لاختيار ملف صوتي (MP3 / WAV / M4A / OGG)</strong>
+                <span style="font-size: 12px; color: var(--muted); margin-top: 4px;">يفضل عينة نقية بدون موسيقى من 10 إلى 60 ثانية</span>
+                <input id="clone-file-input" type="file" accept="audio/*" class="hidden" />
+              </label>
+
+              <div style="text-align: center; margin: 14px 0; font-size: 12px; color: var(--muted);">— أو سجل صوتك مباشرة من الميكروفون —</div>
+
+              <div style="background: var(--bg); border: 1px solid var(--border-soft); border-radius: 12px; padding: 14px;">
+                <p style="margin: 0 0 12px; font-size: 12.5px; color: var(--muted);">
+                  <strong style="color: var(--text);">نص مقترح للقراءة:</strong>
+                  «أهلاً بيكم، أنا بسجل العينة دي باللهجة المصرية عشان أستخدمها في استوديو صَوتك الخاص بيا. الجو هادي وجودة الصوت ممتازة.»
+                </p>
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+                  <div style="display: flex; gap: 8px;">
+                    <button id="btn-rec-start" class="btn btn-danger btn-sm"><span id="rec-dot" class="dot" style="background:#fff;"></span> بدء التسجيل</button>
+                    <button id="btn-rec-stop" class="btn btn-sm hidden">إيقاف التسجيل</button>
+                  </div>
+                  <span id="rec-timer" class="mono" style="font-size: 14px; color: var(--muted);">00:00</span>
+                </div>
+              </div>
+
+              <div id="clone-preview" class="hidden" style="margin-top: 14px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px;">
+                <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 8px;">
+                  <strong id="clone-sample-name">sample.wav</strong>
+                  <span id="clone-sample-meta" class="mono" style="color: var(--muted);">--</span>
+                </div>
+                <canvas id="clone-waveform" class="wave" style="height: 60px; margin-bottom: 8px;"></canvas>
+                <audio id="clone-audio-player" controls style="width: 100%; height: 36px;"></audio>
+              </div>
+            </div>
+
+            <div class="card card-pad">
+              <h3 style="margin: 0 0 14px; font-size: 14.5px; border-bottom: 1px solid var(--border-soft); padding-bottom: 10px;">بيانات الصوت المستنسخ</h3>
+              <div class="field">
+                <label for="clone-name">اسم الصوت</label>
+                <input id="clone-name" class="input" type="text" placeholder="مثال: صوتي الرسمي - إعلانات" />
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <div class="field">
+                  <label for="clone-gender">النوع</label>
+                  <select id="clone-gender" class="select">
+                    <option value="رجالي">رجالي</option>
+                    <option value="نسائي">نسائي</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="clone-dialect">اللهجة</label>
+                  <select id="clone-dialect" class="select">
+                    <option value="مصرية قاهرية">مصرية قاهرية</option>
+                    <option value="إسكندراني">إسكندراني</option>
+                    <option value="صعيدي">صعيدي</option>
+                    <option value="فصحى معاصرة">فصحى معاصرة</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="clone-notes">ملاحظات</label>
+                <textarea id="clone-notes" class="textarea" rows="3" placeholder="مناسب للبودكاست أو الخطابات التجارية..."></textarea>
+              </div>
+              <label style="display: flex; align-items: flex-start; gap: 8px; font-size: 12px; color: var(--muted); margin-bottom: 14px; cursor: pointer;">
+                <input id="clone-consent" type="checkbox" checked />
+                <span>أقر بأنني أملك هذا الصوت أو لدي إذن صريح لاستنساخه واستخدامه.</span>
+              </label>
+              <button id="btn-save-clone" class="btn btn-primary" style="width: 100%; padding: 11px;">حفظ الصوت والعينة بشكل دائم</button>
+              <p style="margin: 12px 0 0; font-size: 11.5px; color: var(--muted); background: var(--bg); padding: 10px; border-radius: 10px; border: 1px solid var(--border-soft);">
+                ملاحظة تقنية: حفظ العينة الصوتية يتم فعلياً داخل جهازك. لمعاينة استنساخ عصبي مطابق 100% لنبرة الصوت بدون كريدت، اربط رابط خادم <span class="mono">XTTS-v2</span> أو <span class="mono">F5-TTS</span> من نافذة الإعدادات.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: VOICE DESIGN -->
+        <section id="tab-design" class="tab-panel hidden">
+          <div class="grid-2">
+            <div class="card card-pad">
+              <h3 style="margin: 0 0 6px; font-size: 16px;">إنشاء الصوت من الوصف (Voice Design)</h3>
+              <p style="margin: 0 0 14px; font-size: 12.5px; color: var(--muted);">اكتب وصف الصوت اللي محتاجه بالعربي أو اللهجة المصرية، وهنضبطلك النوع والعمر والسرعة والطبقة تلقائياً مع حفظ دائم.</p>
+              <div class="field">
+                <label for="design-prompt">وصف الصوت المطلوب</label>
+                <textarea id="design-prompt" class="textarea" rows="4">راجل مصري ثلاثيني، صوته دافي وهادي وفخم، مناسب لإعلانات البراندات والبودكاست، بيتكلم عامية مصرية بطلاقة.</textarea>
+              </div>
+              <div class="chips" style="padding: 4px 0 14px; border: 0;">
+                <span style="font-size: 12px; color: var(--muted);">أفكار سريعة:</span>
+                <button class="chip design-chip" data-prompt="راجل مصري ثلاثيني صوته دافي وهادي وعميق مثالي للبودكاست والحكي">مصري دافي بودكاست</button>
+                <button class="chip design-chip" data-prompt="بنت مصرية عشرينية صوتها حيوي ومبهج وسريع مناسب لإعلانات السوشيال ميديا">مصرية شبابية إعلانات</button>
+                <button class="chip design-chip" data-prompt="معلق مصري حماسي وسريع صوته قوي وواضح للرياضة والتحفيز">مصري حماسي</button>
+                <button class="chip design-chip" data-prompt="راوي فصحى عربي صوته عميق وفخم وبطيء للوثائقيات والخطابات الرسمية">فصحى وثائقية</button>
+              </div>
+              <button id="btn-analyze-design" class="btn btn-primary">تحليل الوصف وتوليف الصوت</button>
+            </div>
+
+            <div class="card card-pad">
+              <h3 style="margin: 0 0 14px; font-size: 14.5px; border-bottom: 1px solid var(--border-soft); padding-bottom: 10px;">ملف الصوت المصمم</h3>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; font-size: 12.5px;">
+                <div style="background: var(--bg); border: 1px solid var(--border-soft); border-radius: 10px; padding: 10px;"><div style="color:var(--muted);font-size:11.5px;">النوع</div><strong id="des-gender">رجالي</strong></div>
+                <div style="background: var(--bg); border: 1px solid var(--border-soft); border-radius: 10px; padding: 10px;"><div style="color:var(--muted);font-size:11.5px;">العمر</div><strong id="des-age">ثلاثيني</strong></div>
+                <div style="background: var(--bg); border: 1px solid var(--border-soft); border-radius: 10px; padding: 10px;"><div style="color:var(--muted);font-size:11.5px;">اللهجة</div><strong id="des-dialect">عامية مصرية</strong></div>
+                <div style="background: var(--bg); border: 1px solid var(--border-soft); border-radius: 10px; padding: 10px;"><div style="color:var(--muted);font-size:11.5px;">الأسلوب</div><strong id="des-mood">دافي وهادي</strong></div>
+              </div>
+              <div class="field">
+                <label for="design-name">اسم الصوت للحفظ في مكتبتك</label>
+                <input id="design-name" class="input" value="صوت مصري مصمم - بودكاست" />
+              </div>
+              <div style="display: flex; gap: 8px;">
+                <button id="btn-preview-design" class="btn" style="flex: 1;">معاينة الصوت</button>
+                <button id="btn-save-design" class="btn btn-primary" style="flex: 1;">حفظ في أصواتي</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: LIBRARY -->
+        <section id="tab-library" class="tab-panel hidden">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px;">
+            <div style="display: flex; flex-wrap: wrap; gap: 6px;" id="lib-filters">
+              <button class="chip active" data-filter="all">الكل</button>
+              <button class="chip" data-filter="egyptian">لهجة مصرية</button>
+              <button class="chip" data-filter="msa">فصحى</button>
+              <button class="chip" data-filter="cloned">مستنسخة</button>
+              <button class="chip" data-filter="designed">مصممة بالوصف</button>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span id="lib-count" class="mono" style="font-size: 12px; color: var(--muted);">8 أصوات</span>
+              <button id="btn-export-backup" class="btn btn-sm">تصدير نسخة احتياطية</button>
+              <label class="btn btn-sm" style="cursor: pointer;">
+                استيراد نسخة
+                <input id="import-backup-input" type="file" accept=".json" class="hidden" />
+              </label>
+            </div>
+          </div>
+          <div id="library-grid" class="grid-cards"></div>
+        </section>
+
+        <!-- TAB 5: MUSIC -->
+        <section id="tab-music" class="tab-panel hidden">
+          <div class="card card-pad">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px;">
+              <div>
+                <h3 style="margin: 0; font-size: 16px;">استوديو الموسيقى الخلفية والمؤثرات</h3>
+                <p style="margin: 2px 0 0; font-size: 12.5px; color: var(--muted);">موسيقى مولّدة لحظياً داخل المتصفح — خالية من حقوق النشر ومرخصة تجارياً للخطابات والفيديوهات.</p>
+              </div>
+              <span class="status-chip" style="color: var(--success);">رخصة تجارية شاملة ✓</span>
+            </div>
+            <div id="music-grid" class="grid-cards" style="margin-bottom: 14px;"></div>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; background: var(--bg); border: 1px solid var(--border-soft); border-radius: 12px; padding: 12px 14px;">
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <button id="btn-music-stop" class="btn btn-sm">■ إيقاف الموسيقى</button>
+                <span id="music-now" style="font-size: 12.5px; color: var(--muted);">لا يوجد مقطع يعمل حالياً</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 8px; font-size: 12px;">
+                <span>الصوت</span>
+                <input id="music-vol" type="range" min="0" max="100" value="35" style="width: 110px;" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 6: COMMERCIAL LICENSE -->
+        <section id="tab-license" class="tab-panel hidden">
+          <div class="grid-2">
+            <div class="card card-pad">
+              <h3 style="margin: 0 0 6px; font-size: 16px;">إعداد الرخصة التجارية</h3>
+              <p style="margin: 0 0 14px; font-size: 12.5px; color: var(--muted);">تغطي هذه الرخصة الاستخدام التجاري للخطابات والتعليق الصوتي والموسيقى المنتجة داخل استوديو صَوتك.</p>
+              <div class="field"><label for="lic-owner">اسم المالك</label><input id="lic-owner" class="input" value="المالك الشخصي لاستوديو صَوتك" /></div>
+              <div class="field"><label for="lic-project">اسم المشروع / العميل</label><input id="lic-project" class="input" value="إنتاج صوتي وموسيقي تجاري شامل" /></div>
+              <div class="field">
+                <label for="lic-scope">نطاق الترخيص</label>
+                <select id="lic-scope" class="select">
+                  <option value="رخصة تجارية شاملة (الخطابات + الموسيقى + الإعلانات)">رخصة تجارية شاملة (خطابات + موسيقى)</option>
+                  <option value="رخصة خطابات وتعليق صوتي وبودكاست">رخصة خطابات وتعليق صوتي وبودكاست</option>
+                  <option value="رخصة موسيقى ومؤثرات صوتية تجارية">رخصة موسيقى ومؤثرات صوتية تجارية</option>
+                  <option value="رخصة بث تلفزيوني وإذاعي غير محدود">رخصة بث تلفزيوني وإذاعي غير محدود</option>
+                </select>
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <div class="field"><label>رقم الرخصة</label><input id="lic-id" class="input mono" readonly /></div>
+                <div class="field"><label>تاريخ الإصدار</label><input id="lic-date" class="input mono" readonly /></div>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px;">
+                <button id="btn-regen-lic" class="btn btn-sm">رقم جديد</button>
+                <button id="btn-copy-lic" class="btn btn-sm">نسخ الرخصة</button>
+                <button id="btn-download-lic" class="btn btn-sm btn-primary">تحميل الشهادة</button>
+                <button onclick="window.print()" class="btn btn-sm">طباعة / PDF</button>
+              </div>
+            </div>
+
+            <div>
+              <div id="license-print-area" class="cert-box">
+                <div class="cert-inner">
+                  <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; border-bottom: 1px solid var(--border-soft); padding-bottom: 14px;">
+                    <div>
+                      <div style="font-size: 12px; color: var(--muted);">استوديو صَوتك — Sawtak Studio</div>
+                      <h3 style="margin: 4px 0 2px; font-size: 20px;">شهادة رخصة تجارية رسمية</h3>
+                      <div style="font-size: 12px; color: var(--muted);">Commercial License — Speech &amp; Music</div>
+                    </div>
+                    <div class="mono" style="text-align: left; font-size: 12px;">
+                      <strong id="cert-id-view">SWTK-2026-0001</strong>
+                      <div id="cert-date-view" style="color: var(--muted);">2026-12-29</div>
+                    </div>
+                  </div>
+                  <p style="font-size: 14px; margin: 16px 0 8px;">
+                    تشهد منصة <strong>استوديو صَوتك</strong> بأن <strong id="cert-owner-view">المالك الشخصي</strong> يملك رخصة تجارية دائمة لاستخدام كافة المخرجات الصوتية في مشروع: <strong id="cert-project-view">إنتاج صوتي وموسيقي تجاري شامل</strong>.
+                  </p>
+                  <p style="font-size: 12.5px; color: var(--muted); margin: 0;">نطاق الترخيص: <strong id="cert-scope-view" style="color: var(--text);"></strong></p>
+                  <div class="cert-grid">
+                    <div class="cert-perk"><span style="color:var(--success);font-weight:700;">✓</span><span>حق استخدام الخطابات والتعليق الصوتي في يوتيوب، تيك توك، الإعلانات والمنصات التجارية.</span></div>
+                    <div class="cert-perk"><span style="color:var(--success);font-weight:700;">✓</span><span>حق استخدام الموسيقى الخلفية والمؤثرات المولدة بدون مطالبات حقوق ملكية.</span></div>
+                    <div class="cert-perk"><span style="color:var(--success);font-weight:700;">✓</span><span>استخدام دائم بدون خصم كريدت أو اشتراكات شهرية.</span></div>
+                    <div class="cert-perk"><span style="color:var(--success);font-weight:700;">✓</span><span>تغطية كاملة للعربية الفصحى واللهجة المصرية.</span></div>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); border-top: 1px solid var(--border-soft); padding-top: 12px;">
+                    <span>الحالة: <strong style="color: var(--success);">سارية ونشطة</strong></span>
+                    <span class="mono">Private Owner Verified</span>
+                  </div>
+                </div>
+              </div>
+              <p style="font-size: 11.5px; color: var(--muted); margin: 10px 4px 0;">
+                ملاحظة قانونية: هذه الشهادة توثيق داخلي لتراخيص المحتوى المنتج داخل الاستوديو. عند ربط أي محرك صوت خارجي، تأكد من مطابقة شروط استخدامه والأصوات المستنسخة.
+              </p>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="overlay hidden">
+    <div class="modal-card">
+      <div class="card-head">
+        <strong>محرك الصوت والخصوصية</strong>
+        <button id="btn-close-settings" class="btn btn-sm btn-ghost">✕</button>
+      </div>
+      <div class="card-pad">
+        <div class="field">
+          <label for="engine-mode">محرك توليد الصوت</label>
+          <select id="engine-mode" class="select">
+            <option value="browser">محرك المتصفح الفوري (Web Speech API — مجاني ∞)</option>
+            <option value="custom_api">خادم خاص / محلي (XTTS-v2 / F5-TTS / FastAPI)</option>
+          </select>
+        </div>
+        <div id="custom-api-box" class="field hidden">
+          <label for="api-endpoint">رابط الخادم (Endpoint URL)</label>
+          <input id="api-endpoint" class="input mono" placeholder="https://your-server.com/api/tts" />
+        </div>
+        <div style="border-top: 1px solid var(--border-soft); padding-top: 14px; margin-top: 8px;">
+          <div class="field">
+            <label for="new-pin-input">تغيير رمز الدخول الخاص بك (PIN)</label>
+            <div style="display: flex; gap: 8px;">
+              <input id="new-pin-input" type="password" inputmode="numeric" class="input mono" placeholder="رمز جديد (4 أرقام أو أكثر)" />
+              <button id="btn-update-pin" class="btn btn-sm btn-primary">تحديث</button>
+            </div>
+          </div>
+          <p style="font-size: 11.5px; color: var(--muted); margin: 0;">الرمز محفوظ بصيغة مشفرة (<span class="mono">SHA-256</span>) على جهازك فقط.</p>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px;">
+          <button id="btn-save-settings" class="btn btn-primary">حفظ الإعدادات</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-wrap" class="toast-wrap"></div>
+
+  <script>
+    (() => {
+      // ============================================================
+      // CONSTANTS & BUILT-IN ARABIC VOICES (Egyptian-first)
+      // ============================================================
+      const KEYS = {
+        voices: "sawtak_voices_v2",
+        history: "sawtak_history_v2",
+        settings: "sawtak_settings_v2",
+        pinHash: "sawtak_pin_hash_v2",
+        license: "sawtak_license_v2",
+        theme: "sawtak_theme_v2"
+      };
+
+      const BUILTIN_VOICES = [
+        { id: "tarek_eg", name: "طارق", subtitle: "مصري إذاعي وفخم", category: "egyptian", gender: "رجالي", dialect: "مصرية قاهرية", speed: 0.96, pitch: 0.90, stability: 78, clarity: 86, style: 48, desc: "صوت مصري واضح وعميق مثالي للإعلانات والخطابات التجارية." },
+        { id: "noor_eg", name: "نور", subtitle: "مصرية شبابية وحيوية", category: "egyptian", gender: "نسائي", dialect: "مصرية قاهرية", speed: 1.04, pitch: 1.15, stability: 68, clarity: 82, style: 62, desc: "نبرة شبابية مبهجة باللهجة المصرية للسوشيال ميديا." },
+        { id: "karim_eg", name: "كريم", subtitle: "مصري حكواتي وبودكاست", category: "egyptian", gender: "رجالي", dialect: "مصرية قاهرية", speed: 0.92, pitch: 0.94, stability: 74, clarity: 80, style: 55, desc: "أسلوب مصري دافي وهادئ للقصص والبودكاست." },
+        { id: "salma_eg", name: "سلمى", subtitle: "مصرية دافئة وناعمة", category: "egyptian", gender: "نسائي", dialect: "مصرية قاهرية", speed: 0.95, pitch: 1.08, stability: 80, clarity: 84, style: 42, desc: "صوت نسائي مريح للكتب الصوتية والشرح." },
+        { id: "ahmed_alex", name: "أحمد", subtitle: "إسكندراني حيوي", category: "egyptian", gender: "رجالي", dialect: "إسكندراني", speed: 1.06, pitch: 1.00, stability: 65, clarity: 78, style: 68, desc: "طاقة عالية وأسلوب قريب من الجمهور المصري." },
+        { id: "omar_ads", name: "عمر", subtitle: "مصري إعلانات سينمائي", category: "egyptian", gender: "رجالي", dialect: "مصرية قاهرية", speed: 1.02, pitch: 0.85, stability: 82, clarity: 90, style: 60, desc: "صوت قوي ومؤثر للبروموهات والإعلانات." },
+        { id: "majed_msa", name: "ماجد", subtitle: "فصحى إخبارية رصينة", category: "msa", gender: "رجالي", dialect: "فصحى معاصرة", speed: 0.96, pitch: 0.92, stability: 88, clarity: 92, style: 30, desc: "مخارج حروف دقيقة للأخبار والخطابات الرسمية." },
+        { id: "hoda_msa", name: "هدى", subtitle: "فصحى وثائقية", category: "msa", gender: "نسائي", dialect: "فصحى معاصرة", speed: 0.94, pitch: 1.06, stability: 85, clarity: 88, style: 38, desc: "أداء فصيح هادئ للوثائقيات والمحتوى التعليمي." }
+      ];
+
+      const MUSIC_TRACKS = [
+        { id: "podcast", title: "هدوء البودكاست", desc: "أجواء دافئة للحوارات والخطابات", bpm: "78 BPM" },
+        { id: "oud", title: "نغم شرقي (عود)", desc: "نغمات شرقية هادئة وراقية", bpm: "86 BPM" },
+        { id: "cinematic", title: "نبض سينمائي", desc: "خلفية درامية للإعلانات والبروموهات", bpm: "100 BPM" },
+        { id: "lofi", title: "لو-فاي القهوة", desc: "إيقاع مريح للحكي والقصص", bpm: "72 BPM" }
+      ];
+
+      // ============================================================
+      // INDEXEDDB FOR PERMANENT VOICE SAMPLE BLOB STORAGE
+      // ============================================================
+      const DB_NAME = "sawtak_studio_db";
+      const STORE = "voice_samples";
+      let dbPromise = null;
+
+      function openDB() {
+        if (dbPromise) return dbPromise;
+        dbPromise = new Promise((resolve, reject) => {
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE);
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+        return dbPromise;
+      }
+
+      async function saveSampleBlob(id, blob) {
+        const db = await openDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE, "readwrite");
+          tx.objectStore(STORE).put(blob, id);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+
+      async function getSampleBlob(id) {
+        const db = await openDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE, "readonly");
+          const req = tx.objectStore(STORE).get(id);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function deleteSampleBlob(id) {
+        const db = await openDB();
+        return new Promise((resolve) => {
+          const tx = db.transaction(STORE, "readwrite");
+          tx.objectStore(STORE).delete(id);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        });
+      }
+
+      // ============================================================
+      // HELPERS & STATE
+      // ============================================================
+      function loadJSON(key, fb) { try { const r = localStorage.getItem(key); return r ? JSON.parse(r) : fb; } catch { return fb; } }
+      function saveJSON(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch {} }
+      function escapeHtml(s) { return String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])); }
+      function toast(msg, type = "") {
+        const w = document.getElementById("toast-wrap");
+        const el = document.createElement("div");
+        el.className = "toast " + (type === "ok" ? "ok" : type === "err" ? "err" : "");
+        el.textContent = msg;
+        w.appendChild(el);
+        setTimeout(() => el.remove(), 3200);
+      }
+
+      async function sha256(str) {
+        if (window.crypto && window.crypto.subtle) {
+          const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+          return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+        }
+        return btoa(unescape(encodeURIComponent(str)));
+      }
+
+      let customVoices = loadJSON(KEYS.voices, []);
+      let historyItems = loadJSON(KEYS.history, []);
+      let settings = loadJSON(KEYS.settings, { engineMode: "browser", apiEndpoint: "" });
+      let currentFilter = "all";
+      let arabicVoices = [];
+      let isSpeaking = false;
+      let animId = null;
+      let designedProfile = null;
+      let pendingCloneBlob = null;
+      let pendingCloneMeta = null;
+
+      let audioCtx = null;
+      let musicGain = null;
+      let musicTimer = null;
+      let mediaRecorder = null;
+      let recChunks = [];
+      let recTimer = null;
+      let recSec = 0;
+
+      const allVoices = () => [...BUILTIN_VOICES, ...customVoices];
+
+      function updateSavedBadge() {
+        const c = customVoices.length + historyItems.length;
+        document.getElementById("saved-count-chip").textContent = `محفوظ: ${customVoices.length} صوت • ${historyItems.length} توليد`;
+      }
+
+      // ============================================================
+      // OWNER-ONLY AUTH LOCK (First-time PIN setup + unlock)
+      // ============================================================
+      function showAuthOverlay(mode) {
+        const overlay = document.getElementById("auth-overlay");
+        const title = document.getElementById("auth-title");
+        const sub = document.getElementById("auth-subtitle");
+        const btn = document.getElementById("auth-submit");
+        const err = document.getElementById("auth-error");
+        err.classList.add("hidden");
+        document.getElementById("auth-pin").value = "";
+        overlay.dataset.mode = mode;
+
+        if (mode === "setup") {
+          title.textContent = "تأمين الاستوديو لك فقط";
+          sub.textContent = "أول مرة تفتح الموقع: اعمل رمز دخول شخصي (PIN) من 4 أرقام أو أكثر عشان محدش غيرك يستخدمه.";
+          btn.textContent = "حفظ الرمز والدخول";
+        } else {
+          title.textContent = "استوديو صَوتك مقفل";
+          sub.textContent = "أدخل رمز الدخول الخاص بك لفتح أصواتك المستنسخة وسجلك.";
+          btn.textContent = "فتح الاستوديو";
+        }
+        overlay.classList.remove("hidden");
+      }
+
+      document.getElementById("auth-submit").addEventListener("click", async () => {
+        const overlay = document.getElementById("auth-overlay");
+        const pin = document.getElementById("auth-pin").value.trim();
+        const err = document.getElementById("auth-error");
+        if (pin.length < 4) {
+          err.textContent = "أدخل 4 أرقام أو أحرف على الأقل";
+          err.classList.remove("hidden");
+          return;
+        }
+        const hash = await sha256(pin);
+        if (overlay.dataset.mode === "setup") {
+          localStorage.setItem(KEYS.pinHash, hash);
+          overlay.classList.add("hidden");
+          toast("تم تأمين الاستوديو برمزك الخاص بنجاح", "ok");
+        } else {
+          const saved = localStorage.getItem(KEYS.pinHash);
+          if (hash === saved) {
+            overlay.classList.add("hidden");
+            toast("أهلاً بيك في استوديو صَوتك", "ok");
+          } else {
+            err.textContent = "رمز الدخول غير صحيح";
+            err.classList.remove("hidden");
+          }
+        }
+      });
+      document.getElementById("auth-pin").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") document.getElementById("auth-submit").click();
+      });
+      document.getElementById("btn-lock-now").addEventListener("click", () => {
+        if (localStorage.getItem(KEYS.pinHash)) showAuthOverlay("unlock");
+        else showAuthOverlay("setup");
+      });
+
+      // ============================================================
+      // THEME TOGGLE
+      // ============================================================
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        localStorage.setItem(KEYS.theme, t);
+        drawIdleWave();
+      }
+      document.getElementById("btn-theme-toggle").addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme") || "dark";
+        applyTheme(cur === "dark" ? "light" : "dark");
+      });
+
+      // ============================================================
+      // NAVIGATION
+      // ============================================================
+      const TAB_INFO = {
+        tts: { t: "استوديو تحويل النص إلى صوت", s: "مخصص للعربية بطلاقة — مع أولوية كاملة للهجة المصرية" },
+        clone: { t: "استنساخ الصوت (حفظ دائم)", s: "ارفع عينة أو سجل من المايك — تحفظ داخل جهازك في IndexedDB" },
+        design: { t: "إنشاء الصوت من الوصف", s: "اوصف الصوت بالعربية وهيتم توليفه وحفظه فوراً" },
+        library: { t: "مكتبة الأصوات المحفوظة", s: "الأصوات المصرية والفصحى + أصواتك المستنسخة والمصممة" },
+        music: { t: "استوديو الموسيقى والمؤثرات", s: "خلفيات صوتية مولّدة لحظياً ومرخصة تجارياً" },
+        license: { t: "الرخصة التجارية للخطابات والموسيقى", s: "إصدار وتحميل وطباعة شهادة الاستخدام التجاري" }
+      };
+
+      function switchTab(id) {
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === id));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("hidden", p.id !== `tab-${id}`));
+        if (TAB_INFO[id]) {
+          document.getElementById("page-title").textContent = TAB_INFO[id].t;
+          document.getElementById("page-sub").textContent = TAB_INFO[id].s;
+        }
+        if (id === "tts") drawIdleWave();
+        if (id === "library") renderLibrary();
+      }
+      document.querySelectorAll(".nav-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+
+      // Show mobile settings button on small screens
+      function syncMobileBtn() {
+        document.getElementById("btn-mobile-settings").classList.toggle("hidden", window.innerWidth > 980);
+      }
+      window.addEventListener("resize", () => { syncMobileBtn(); drawIdleWave(); });
+      syncMobileBtn();
+
+      // ============================================================
+      // BROWSER VOICES
+      // ============================================================
+      function loadArabicVoices() {
+        if (!("speechSynthesis" in window)) {
+          document.getElementById("browser-voice-info").textContent = "المتصفح لا يدعم Web Speech API — اربط خادم XTTS-v2 من الإعدادات.";
+          return;
+        }
+        const all = window.speechSynthesis.getVoices();
+        arabicVoices = all.filter(v => v.lang.toLowerCase().startsWith("ar") || /arab|egypt|hoda|tarek|salma|shakir|laila|naayf/i.test(v.name));
+        const eg = arabicVoices.find(v => v.lang.toLowerCase().includes("ar-eg"));
+        document.getElementById("browser-voice-info").textContent = eg
+          ? `صوت مصري مباشر متاح (${eg.name}) + ${arabicVoices.length} صوت عربي`
+          : arabicVoices.length
+            ? `متاح ${arabicVoices.length} صوت عربي (${arabicVoices[0].name})`
+            : "لم يُعثر على صوت عربي محلي في المتصفح — يمكنك ربط خادم XTTS-v2 من الإعدادات.";
+      }
+      if ("speechSynthesis" in window) {
+        loadArabicVoices();
+        window.speechSynthesis.onvoiceschanged = loadArabicVoices;
+      }
+
+      // ============================================================
+      // VOICE SELECT & CONTROLS
+      // ============================================================
+      function populateVoiceSelect(selected) {
+        const sel = document.getElementById("voice-select");
+        const prev = selected || sel.value;
+        sel.innerHTML = "";
+        allVoices().forEach(v => {
+          const o = document.createElement("option");
+          o.value = v.id;
+          const tag = v.category === "cloned" ? " [مستنسخ محفوظ]" : v.category === "designed" ? " [مصمم]" : "";
+          o.textContent = `${v.name} — ${v.subtitle}${tag}`;
+          sel.appendChild(o);
+        });
+        if (allVoices().some(v => v.id === prev)) sel.value = prev;
+        applyVoiceDefaults();
+      }
+      function applyVoiceDefaults() {
+        const v = allVoices().find(x => x.id === document.getElementById("voice-select").value) || BUILTIN_VOICES[0];
+        document.getElementById("ctrl-speed").value = v.speed;
+        document.getElementById("ctrl-pitch").value = v.pitch;
+        document.getElementById("ctrl-stability").value = v.stability;
+        document.getElementById("ctrl-clarity").value = v.clarity;
+        document.getElementById("ctrl-style").value = v.style;
+        document.getElementById("active-voice-label").textContent = `الصوت: ${v.name} — ${v.subtitle}`;
+        updateReadouts();
+      }
+      function updateReadouts() {
+        document.getElementById("val-speed").textContent = Number(document.getElementById("ctrl-speed").value).toFixed(2) + "x";
+        document.getElementById("val-pitch").textContent = Number(document.getElementById("ctrl-pitch").value).toFixed(2);
+        document.getElementById("val-stability").textContent = document.getElementById("ctrl-stability").value + "%";
+        document.getElementById("val-clarity").textContent = document.getElementById("ctrl-clarity").value + "%";
+        document.getElementById("val-style").textContent = document.getElementById("ctrl-style").value + "%";
+        document.getElementById("val-bgm-vol").textContent = document.getElementById("ctrl-bgm-vol").value + "%";
+      }
+      ["ctrl-speed","ctrl-pitch","ctrl-stability","ctrl-clarity","ctrl-style","ctrl-bgm-vol"].forEach(id => {
+        document.getElementById(id).addEventListener("input", () => {
+          updateReadouts();
+          if (id === "ctrl-bgm-vol" && musicGain && audioCtx) {
+            musicGain.gain.setTargetAtTime(Number(document.getElementById(id).value) / 250, audioCtx.currentTime, 0.08);
+          }
+        });
+      });
+      document.getElementById("voice-select").addEventListener("change", applyVoiceDefaults);
+      document.getElementById("dialect-select").addEventListener("change", e => {
+        document.getElementById("dialect-badge").textContent = e.target.value;
+      });
+      document.getElementById("btn-reset-controls").addEventListener("click", () => { applyVoiceDefaults(); toast("تمت إعادة الضبط"); });
+
+      const ttsInput = document.getElementById("tts-input");
+      const updateChars = () => { document.getElementById("char-count").textContent = `${ttsInput.value.length} حرف / ∞`; };
+      ttsInput.addEventListener("input", updateChars);
+      updateChars();
+      document.getElementById("btn-clear-text").addEventListener("click", () => { ttsInput.value = ""; updateChars(); });
+      document.querySelectorAll(".sample-btn").forEach(b => b.addEventListener("click", () => {
+        ttsInput.value = b.dataset.text;
+        updateChars();
+      }));
+
+      // ============================================================
+      // WAVEFORM
+      // ============================================================
+      function cssVar(n, fb) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim() || fb; }
+      function drawIdleWave() {
+        const c = document.getElementById("tts-waveform");
+        if (!c) return;
+        const r = c.getBoundingClientRect();
+        if (!r.width) return;
+        const dpr = window.devicePixelRatio || 1;
+        c.width = r.width * dpr; c.height = r.height * dpr;
+        const ctx = c.getContext("2d");
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, r.width, r.height);
+        ctx.fillStyle = cssVar("--muted", "#888");
+        ctx.globalAlpha = 0.4;
+        const bars = Math.max(40, Math.floor(r.width / 7));
+        for (let i = 0; i < bars; i++) {
+          const h = 4 + Math.abs(Math.sin(i * 0.42)) * 10;
+          ctx.fillRect((i / bars) * r.width, r.height / 2 - h / 2, 3, h);
+        }
+        ctx.globalAlpha = 1;
+      }
+      function animWave(phase = 0) {
+        if (!isSpeaking) { drawIdleWave(); return; }
+        const c = document.getElementById("tts-waveform");
+        const r = c.getBoundingClientRect();
+        if (r.width) {
+          const dpr = window.devicePixelRatio || 1;
+          c.width = r.width * dpr; c.height = r.height * dpr;
+          const ctx = c.getContext("2d");
+          ctx.scale(dpr, dpr);
+          ctx.fillStyle = cssVar("--primary", "#fff");
+          const bars = Math.max(40, Math.floor(r.width / 7));
+          for (let i = 0; i < bars; i++) {
+            const w = Math.sin(i * 0.3 + phase) * Math.cos(i * 0.14 - phase * 0.7);
+            const h = Math.max(6, Math.abs(w) * (r.height - 16));
+            ctx.fillRect((i / bars) * r.width, r.height / 2 - h / 2, 3.2, h);
+          }
+        }
+        animId = requestAnimationFrame(() => animWave(phase + 0.16));
+      }
+
+      // ============================================================
+      // WEB AUDIO MUSIC SYNTH
+      // ============================================================
+      function ensureCtx() {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        if (!musicGain) {
+          musicGain = audioCtx.createGain();
+          musicGain.gain.value = 0.12;
+          musicGain.connect(audioCtx.destination);
+        }
+      }
+      function stopMusic() {
+        if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
+        document.getElementById("music-now").textContent = "لا يوجد مقطع يعمل حالياً";
+      }
+      function playMusic(trackId, vol = 25) {
+        stopMusic();
+        if (!trackId || trackId === "none") return;
+        ensureCtx();
+        musicGain.gain.setTargetAtTime(vol / 250, audioCtx.currentTime, 0.08);
+        const scales = {
+          podcast: [220, 261.6, 329.6, 392.0, 329.6, 261.6],
+          oud: [293.66, 311.13, 369.99, 392.0, 440.0, 392.0, 369.99, 311.13],
+          cinematic: [110, 110, 130.8, 146.8, 110, 98.0],
+          lofi: [196, 246.9, 293.6, 329.6]
+        };
+        const notes = scales[trackId] || scales.podcast;
+        const step = trackId === "cinematic" ? 600 : trackId === "oud" ? 520 : 950;
+        let idx = 0;
+        const tick = () => {
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          const f = audioCtx.createBiquadFilter();
+          osc.type = trackId === "oud" ? "triangle" : trackId === "cinematic" ? "sawtooth" : "sine";
+          osc.frequency.setValueAtTime(notes[idx++ % notes.length], now);
+          f.type = "lowpass";
+          f.frequency.value = trackId === "oud" ? 1100 : trackId === "cinematic" ? 520 : 900;
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.linearRampToValueAtTime(0.4, now + 0.08);
+          g.gain.exponentialRampToValueAtTime(0.001, now + step / 1000 + 0.25);
+          osc.connect(f); f.connect(g); g.connect(musicGain);
+          osc.start(now); osc.stop(now + step / 1000 + 0.3);
+        };
+        tick();
+        musicTimer = setInterval(tick, step);
+        const t = MUSIC_TRACKS.find(x => x.id === trackId);
+        document.getElementById("music-now").textContent = t ? `يعمل الآن: ${t.title} (${t.bpm})` : "موسيقى نشطة";
+      }
+
+      // ============================================================
+      // TTS SPEAK & AUTO-SAVE TO HISTORY
+      // ============================================================
+      function setSpeaking(active, label) {
+        isSpeaking = active;
+        const dot = document.getElementById("play-dot");
+        document.getElementById("btn-stop-tts").classList.toggle("hidden", !active);
+        dot.className = active ? "dot ok" : "dot";
+        document.getElementById("play-status").textContent = active ? (label || "جاري التشغيل...") : "جاهز للتوليد";
+        if (active) animWave();
+        else { if (animId) cancelAnimationFrame(animId); drawIdleWave(); }
+      }
+      function stopAll() {
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        stopMusic();
+        setSpeaking(false);
+      }
+
+      function addHistory(text, voice, dialect) {
+        if (!text) return;
+        historyItems.unshift({
+          id: "h_" + Date.now(),
+          text,
+          voiceId: voice.id,
+          voiceName: voice.name,
+          dialect,
+          date: new Date().toLocaleString("ar-EG", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" })
+        });
+        saveJSON(KEYS.history, historyItems.slice(0, 80));
+        renderHistory();
+        updateSavedBadge();
+      }
+
+      async function speak(text, overrideVoice, autoSave = false) {
+        const clean = (text || "").trim();
+        if (!clean) return toast("اكتب نصاً عربياً الأول", "err");
+        stopAll();
+        const voice = overrideVoice || allVoices().find(v => v.id === document.getElementById("voice-select").value) || BUILTIN_VOICES[0];
+        const speed = overrideVoice ? overrideVoice.speed : Number(document.getElementById("ctrl-speed").value);
+        const pitch = overrideVoice ? overrideVoice.pitch : Number(document.getElementById("ctrl-pitch").value);
+        const dialect = document.getElementById("dialect-select").value;
+        const bgm = document.getElementById("bgm-select").value;
+        const bgmVol = Number(document.getElementById("ctrl-bgm-vol").value);
+
+        if (autoSave) addHistory(clean, voice, dialect);
+
+        if (settings.engineMode === "custom_api" && settings.apiEndpoint) {
+          try {
+            setSpeaking(true, "جاري الاتصال بخادم الصوت الخاص...");
+            const res = await fetch(settings.apiEndpoint, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ text: clean, voice_id: voice.id, dialect, speed, pitch })
+            });
+            if (!res.ok) throw new Error();
+            const audio = new Audio(URL.createObjectURL(await res.blob()));
+            if (bgm !== "none") playMusic(bgm, bgmVol);
+            audio.onended = () => { stopMusic(); setSpeaking(false); };
+            await audio.play();
+            setSpeaking(true, `تشغيل من الخادم الخاص (${voice.name})`);
+            return;
+          } catch {
+            setSpeaking(false);
+            toast("تعذر الاتصال بالخادم — تم التحويل للمحرك المحلي", "err");
+          }
+        }
+
+        if (!("speechSynthesis" in window)) return toast("المتصفح لا يدعم التشغيل الصوتي", "err");
+        const u = new SpeechSynthesisUtterance(clean);
+        u.lang = voice.dialect.includes("مصري") || voice.dialect.includes("إسكندر") ? "ar-EG" : "ar-SA";
+        u.rate = Math.max(0.5, Math.min(2, speed));
+        u.pitch = Math.max(0.5, Math.min(2, pitch));
+        if (arabicVoices.length) {
+          const isFem = voice.gender === "نسائي";
+          const eg = arabicVoices.find(x => x.lang.toLowerCase().includes("ar-eg"));
+          const gm = arabicVoices.find(x => isFem ? /hoda|salma|laila|zariyah|fatima|female/i.test(x.name) : /tarek|shakir|naayf|hamdan|omar|male/i.test(x.name));
+          u.voice = gm || eg || arabicVoices[0];
+        }
+        u.onstart = () => { if (bgm !== "none") playMusic(bgm, bgmVol); setSpeaking(true, `جاري النطق (${voice.name})`); };
+        u.onend = () => { stopMusic(); setSpeaking(false); };
+        u.onerror = () => { stopMusic(); setSpeaking(false); };
+        window.speechSynthesis.speak(u);
+      }
+
+      document.getElementById("btn-generate-tts").addEventListener("click", () => speak(ttsInput.value, null, true));
+      document.getElementById("btn-stop-tts").addEventListener("click", stopAll);
+      document.getElementById("btn-save-history").addEventListener("click", () => {
+        const v = allVoices().find(x => x.id === document.getElementById("voice-select").value) || BUILTIN_VOICES[0];
+        addHistory(ttsInput.value.trim(), v, document.getElementById("dialect-select").value);
+        toast("تم الحفظ في السجل بشكل دائم", "ok");
+      });
+      document.getElementById("btn-jump-license").addEventListener("click", () => switchTab("license"));
+
+      function renderHistory() {
+        const el = document.getElementById("history-list");
+        if (!historyItems.length) {
+          el.innerHTML = `<p style="font-size:12.5px;color:var(--muted);text-align:center;margin:10px 0;">لا يوجد سجل محفوظ بعد — اضغط «توليد وتشغيل وحفظ».</p>`;
+          return;
+        }
+        el.innerHTML = "";
+        historyItems.slice(0, 20).forEach(it => {
+          const row = document.createElement("div");
+          row.className = "history-item";
+          row.innerHTML = `
+            <div style="min-width:0;flex:1;">
+              <div style="font-size:12px;">
+                <strong>${escapeHtml(it.voiceName)}</strong>
+                <span style="color:var(--muted);"> • ${escapeHtml(it.dialect)} • </span>
+                <span class="mono" style="color:var(--muted);">${escapeHtml(it.date)}</span>
+              </div>
+              <p class="history-text">${escapeHtml(it.text)}</p>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-sm btn-primary" data-play="${it.id}">تشغيل</button>
+              <button class="btn btn-sm btn-ghost" data-del="${it.id}">حذف</button>
+            </div>`;
+          el.appendChild(row);
+        });
+        el.querySelectorAll("[data-play]").forEach(b => b.addEventListener("click", () => {
+          const it = historyItems.find(x => x.id === b.dataset.play);
+          if (it) { ttsInput.value = it.text; updateChars(); speak(it.text); }
+        }));
+        el.querySelectorAll("[data-del]").forEach(b => b.addEventListener("click", () => {
+          historyItems = historyItems.filter(x => x.id !== b.dataset.del);
+          saveJSON(KEYS.history, historyItems);
+          renderHistory();
+          updateSavedBadge();
+        }));
+      }
+      document.getElementById("btn-clear-history").addEventListener("click", () => {
+        historyItems = [];
+        saveJSON(KEYS.history, historyItems);
+        renderHistory();
+        updateSavedBadge();
+      });
+
+      // ============================================================
+      // VOICE CLONING (Saves actual audio Blob in IndexedDB!)
+      // ============================================================
+      async function previewCloneBlob(blob, filename) {
+        pendingCloneBlob = blob;
+        document.getElementById("clone-preview").classList.remove("hidden");
+        document.getElementById("clone-sample-name").textContent = filename;
+        document.getElementById("clone-audio-player").src = URL.createObjectURL(blob);
+        let dur = 0;
+        try {
+          ensureCtx();
+          const buf = await audioCtx.decodeAudioData(await blob.arrayBuffer());
+          dur = buf.duration;
+          const c = document.getElementById("clone-waveform");
+          const r = c.getBoundingClientRect();
+          const w = Math.max(240, r.width || 380), h = 60;
+          c.width = w; c.height = h;
+          const ctx = c.getContext("2d");
+          const data = buf.getChannelData(0);
+          const step = Math.ceil(data.length / w);
+          ctx.fillStyle = cssVar("--primary", "#fff");
+          for (let i = 0; i < w; i += 2) {
+            let max = 0;
+            for (let j = 0; j < step; j++) max = Math.max(max, Math.abs(data[i * step + j] || 0));
+            const bh = Math.max(2, max * h * 0.9);
+            ctx.fillRect(i, h / 2 - bh / 2, 1.5, bh);
+          }
+        } catch {}
+        pendingCloneMeta = { filename, duration: dur ? dur.toFixed(1) : "جاهزة" };
+        document.getElementById("clone-sample-meta").textContent = dur ? `${dur.toFixed(1)} ثانية` : "عينة جاهزة";
+      }
+
+      document.getElementById("clone-file-input").addEventListener("change", e => {
+        const f = e.target.files[0];
+        if (f) previewCloneBlob(f, f.name);
+      });
+
+      document.getElementById("btn-rec-start").addEventListener("click", async () => {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          recChunks = [];
+          mediaRecorder = new MediaRecorder(stream);
+          mediaRecorder.ondataavailable = e => { if (e.data.size) recChunks.push(e.data); };
+          mediaRecorder.onstop = () => {
+            const blob = new Blob(recChunks, { type: "audio/webm" });
+            stream.getTracks().forEach(t => t.stop());
+            previewCloneBlob(blob, `تسجيل_${Date.now()}.webm`);
+          };
+          mediaRecorder.start();
+          recSec = 0;
+          document.getElementById("btn-rec-start").classList.add("hidden");
+          document.getElementById("btn-rec-stop").classList.remove("hidden");
+          document.getElementById("rec-timer").textContent = "00:00";
+          recTimer = setInterval(() => {
+            recSec++;
+            document.getElementById("rec-timer").textContent =
+              String(Math.floor(recSec / 60)).padStart(2, "0") + ":" + String(recSec % 60).padStart(2, "0");
+          }, 1000);
+        } catch {
+          toast("تعذر فتح الميكروفون — ارفع ملف صوتي بدلاً من ذلك", "err");
+        }
+      });
+      document.getElementById("btn-rec-stop").addEventListener("click", () => {
+        if (mediaRecorder && mediaRecorder.state !== "inactive") mediaRecorder.stop();
+        clearInterval(recTimer);
+        document.getElementById("btn-rec-start").classList.remove("hidden");
+        document.getElementById("btn-rec-stop").classList.add("hidden");
+      });
+
+      document.getElementById("btn-save-clone").addEventListener("click", async () => {
+        const name = document.getElementById("clone-name").value.trim();
+        if (!name) return toast("اكتب اسماً للصوت المستنسخ", "err");
+        if (!document.getElementById("clone-consent").checked) return toast("وافق على إقرار ملكية الصوت", "err");
+        const id = "clone_" + Date.now();
+        let hasAudio = false;
+        if (pendingCloneBlob) {
+          try {
+            await saveSampleBlob(id, pendingCloneBlob);
+            hasAudio = true;
+          } catch {
+            toast("تعذر حفظ ملف الصوت في IndexedDB، تم حفظ الإعدادات", "err");
+          }
+        }
+        const gender = document.getElementById("clone-gender").value;
+        const dialect = document.getElementById("clone-dialect").value;
+        const v = {
+          id, name,
+          subtitle: `مستنسخ (${dialect})`,
+          category: "cloned",
+          gender, dialect,
+          hasAudio,
+          speed: 0.98,
+          pitch: gender === "نسائي" ? 1.12 : 0.92,
+          stability: 80, clarity: 88, style: 52,
+          desc: document.getElementById("clone-notes").value.trim() || (pendingCloneMeta ? `عينة محفوظة دائماً: ${pendingCloneMeta.filename}` : "صوت مستنسخ محفوظ")
+        };
+        customVoices.unshift(v);
+        saveJSON(KEYS.voices, customVoices);
+        pendingCloneBlob = null; pendingCloneMeta = null;
+        document.getElementById("clone-name").value = "";
+        populateVoiceSelect(v.id);
+        renderLibrary();
+        updateSavedBadge();
+        toast(`تم حفظ الصوت المستنسخ "${name}" بشكل دائم`, "ok");
+        switchTab("library");
+      });
+
+      // ============================================================
+      // VOICE DESIGN
+      // ============================================================
+      function parseDesign(desc) {
+        const d = desc.toLowerCase();
+        const fem = /بنت|سيدة|امرأة|أنثى|فتاة|مصرية|عشرينية|جدة/.test(d) && !/راجل|رجل|شاب/.test(d);
+        let age = "ثلاثيني";
+        if (/عشرين|شاب|فتاة|حيوي/.test(d)) age = "عشريني";
+        else if (/عجوز|جد|حكيم|كبير/.test(d)) age = "كبير في السن";
+        let dialect = "عامية مصرية";
+        if (/إسكندر|اسكندر/.test(d)) dialect = "إسكندراني";
+        else if (/صعيد/.test(d)) dialect = "صعيدي";
+        else if (/فصحى|رسمي|أخبار|وثائق/.test(d)) dialect = "فصحى معاصرة";
+        let speed = 0.98, style = 52, mood = "متوازن وواضح";
+        if (/سريع|حماسي|رياض|مبهج|إعلان/.test(d)) { speed = 1.1; style = 72; mood = "حماسي وسريع"; }
+        else if (/هادي|دافي|ناعم|بطيء|حكوات|بودكاست/.test(d)) { speed = 0.9; style = 56; mood = "دافي وهادي"; }
+        else if (/فخم|عميق|درامي|رسمي|وثائق/.test(d)) { speed = 0.92; style = 45; mood = "عميق وفخم"; }
+        let pitch = fem ? 1.14 : 0.92;
+        if (/عميق|خشن|فخم/.test(d)) pitch -= 0.08;
+        if (/ناعم|مبهج/.test(d)) pitch += 0.07;
+        return { gender: fem ? "نسائي" : "رجالي", age, dialect, mood, pitch: Number(pitch.toFixed(2)), speed, style };
+      }
+      function runDesign() {
+        const txt = document.getElementById("design-prompt").value.trim();
+        if (!txt) return toast("اكتب وصف الصوت", "err");
+        designedProfile = parseDesign(txt);
+        document.getElementById("des-gender").textContent = designedProfile.gender;
+        document.getElementById("des-age").textContent = designedProfile.age;
+        document.getElementById("des-dialect").textContent = designedProfile.dialect;
+        document.getElementById("des-mood").textContent = designedProfile.mood;
+      }
+      document.querySelectorAll(".design-chip").forEach(c => c.addEventListener("click", () => {
+        document.getElementById("design-prompt").value = c.dataset.prompt;
+        runDesign();
+        toast("تم تحليل الوصف", "ok");
+      }));
+      document.getElementById("btn-analyze-design").addEventListener("click", () => { runDesign(); toast("تم تحليل الوصف وتوليف الصوت", "ok"); });
+      document.getElementById("btn-preview-design").addEventListener("click", () => {
+        if (!designedProfile) runDesign();
+        const p = designedProfile;
+        speak(p.dialect.includes("فصحى") ? "أهلاً بكم، هذا نموذج للصوت المصمم بالعربية الفصحى." : "أهلاً بيك يا باشا، ده صوت جديد صممناه سوا باللهجة المصرية!", {
+          id: "tmp", name: "معاينة", gender: p.gender, dialect: p.dialect, speed: p.speed, pitch: p.pitch
+        });
+      });
+      document.getElementById("btn-save-design").addEventListener("click", () => {
+        if (!designedProfile) runDesign();
+        const p = designedProfile;
+        const name = document.getElementById("design-name").value.trim() || "صوت مصمم";
+        const v = {
+          id: "des_" + Date.now(), name,
+          subtitle: `${p.dialect} • ${p.mood}`,
+          category: "designed",
+          gender: p.gender, dialect: p.dialect,
+          speed: p.speed, pitch: p.pitch,
+          stability: 75, clarity: 84, style: p.style,
+          desc: document.getElementById("design-prompt").value.trim()
+        };
+        customVoices.unshift(v);
+        saveJSON(KEYS.voices, customVoices);
+        populateVoiceSelect(v.id);
+        renderLibrary();
+        updateSavedBadge();
+        toast(`تم حفظ الصوت "${name}"`, "ok");
+        switchTab("tts");
+      });
+
+      // ============================================================
+      // LIBRARY + BACKUP EXPORT / IMPORT
+      // ============================================================
+      function renderLibrary() {
+        const list = allVoices().filter(v => currentFilter === "all" || v.category === currentFilter);
+        document.getElementById("lib-count").textContent = `${list.length} أصوات`;
+        const grid = document.getElementById("library-grid");
+        grid.innerHTML = "";
+        if (!list.length) {
+          grid.innerHTML = `<div class="card card-pad" style="grid-column:1/-1;text-align:center;color:var(--muted);font-size:13px;">مفيش أصوات في التصنيف ده حالياً.</div>`;
+          return;
+        }
+        list.forEach(v => {
+          const isCustom = v.category === "cloned" || v.category === "designed";
+          const c = document.createElement("div");
+          c.className = "card card-pad";
+          c.style.display = "flex";
+          c.style.flexDirection = "column";
+          c.style.justifyContent = "space-between";
+          c.style.gap = "12px";
+          c.innerHTML = `
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                <div>
+                  <strong style="font-size:14.5px;">${escapeHtml(v.name)}</strong>
+                  <div style="font-size:12px;color:var(--muted);">${escapeHtml(v.subtitle)}</div>
+                </div>
+                <span class="chip" style="cursor:default;">${escapeHtml(v.gender)}</span>
+              </div>
+              <p style="font-size:12.5px;color:var(--muted);margin:10px 0 0;">${escapeHtml(v.desc)}</p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;padding-top:10px;border-top:1px solid var(--border-soft);">
+              <button class="btn btn-sm btn-primary" style="flex:1;" data-use="${v.id}">استخدام</button>
+              <button class="btn btn-sm" data-prev="${v.id}">معاينة</button>
+              ${v.hasAudio ? `<button class="btn btn-sm" data-sample="${v.id}" title="تشغيل العينة الأصلية المحفوظة">العينة</button>` : ""}
+              ${isCustom ? `<button class="btn btn-sm btn-ghost" style="color:var(--error);" data-del="${v.id}">حذف</button>` : ""}
+            </div>`;
+          grid.appendChild(c);
+        });
+        grid.querySelectorAll("[data-use]").forEach(b => b.addEventListener("click", () => { populateVoiceSelect(b.dataset.use); switchTab("tts"); }));
+        grid.querySelectorAll("[data-prev]").forEach(b => b.addEventListener("click", () => {
+          const v = allVoices().find(x => x.id === b.dataset.prev);
+          if (v) speak(v.dialect.includes("فصحى") ? `أهلاً بكم، أنا ${v.name}.` : `أهلاً بيك، أنا ${v.name} باللهجة المصرية.`, v);
+        }));
+        grid.querySelectorAll("[data-sample]").forEach(b => b.addEventListener("click", async () => {
+          const blob = await getSampleBlob(b.dataset.sample);
+          if (!blob) return toast("العينة الصوتية غير موجودة", "err");
+          new Audio(URL.createObjectURL(blob)).play();
+          toast("تشغيل العينة الأصلية المحفوظة", "ok");
+        }));
+        grid.querySelectorAll("[data-del]").forEach(b => b.addEventListener("click", async () => {
+          const id = b.dataset.del;
+          customVoices = customVoices.filter(x => x.id !== id);
+          saveJSON(KEYS.voices, customVoices);
+          await deleteSampleBlob(id);
+          populateVoiceSelect();
+          renderLibrary();
+          updateSavedBadge();
+          toast("تم حذف الصوت");
+        }));
+      }
+
+      document.querySelectorAll("#lib-filters .chip").forEach(ch => ch.addEventListener("click", () => {
+        currentFilter = ch.dataset.filter;
+        document.querySelectorAll("#lib-filters .chip").forEach(x => x.classList.toggle("active", x === ch));
+        renderLibrary();
+      }));
+
+      document.getElementById("btn-export-backup").addEventListener("click", () => {
+        const data = { customVoices, historyItems, license: loadJSON(KEYS.license, null), exportedAt: new Date().toISOString() };
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
+        a.download = `sawtak_backup_${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        toast("تم تصدير النسخة الاحتياطية", "ok");
+      });
+      document.getElementById("import-backup-input").addEventListener("change", async e => {
+        const f = e.target.files[0];
+        if (!f) return;
+        try {
+          const d = JSON.parse(await f.text());
+          if (Array.isArray(d.customVoices)) customVoices = d.customVoices;
+          if (Array.isArray(d.historyItems)) historyItems = d.historyItems;
+          saveJSON(KEYS.voices, customVoices);
+          saveJSON(KEYS.history, historyItems);
+          populateVoiceSelect();
+          renderHistory();
+          renderLibrary();
+          updateSavedBadge();
+          toast("تم استيراد النسخة الاحتياطية بنجاح", "ok");
+        } catch { toast("ملف النسخة الاحتياطية غير صالح", "err"); }
+      });
+
+      // ============================================================
+      // MUSIC
+      // ============================================================
+      function renderMusic() {
+        const g = document.getElementById("music-grid");
+        g.innerHTML = "";
+        MUSIC_TRACKS.forEach(t => {
+          const c = document.createElement("div");
+          c.className = "card card-pad";
+          c.style.background = "var(--bg)";
+          c.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong style="font-size:14px;">${escapeHtml(t.title)}</strong>
+              <span class="mono" style="font-size:11.5px;color:var(--muted);">${escapeHtml(t.bpm)}</span>
+            </div>
+            <p style="font-size:12px;color:var(--muted);margin:6px 0 12px;">${escapeHtml(t.desc)}</p>
+            <button class="btn btn-sm btn-primary" style="width:100%;" data-mplay="${t.id}">▶ تشغيل</button>`;
+          g.appendChild(c);
+        });
+        g.querySelectorAll("[data-mplay]").forEach(b => b.addEventListener("click", () => {
+          playMusic(b.dataset.mplay, Number(document.getElementById("music-vol").value));
+        }));
+      }
+      document.getElementById("btn-music-stop").addEventListener("click", stopMusic);
+      document.getElementById("music-vol").addEventListener("input", e => {
+        if (musicGain && audioCtx) musicGain.gain.setTargetAtTime(Number(e.target.value) / 250, audioCtx.currentTime, 0.08);
+      });
+
+      // ============================================================
+      // COMMERCIAL LICENSE
+      // ============================================================
+      const genLicId = () => `SWTK-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+      function syncLicense() {
+        const o = document.getElementById("lic-owner").value.trim() || "—";
+        const p = document.getElementById("lic-project").value.trim() || "—";
+        const s = document.getElementById("lic-scope").value;
+        const id = document.getElementById("lic-id").value;
+        const dt = document.getElementById("lic-date").value;
+        document.getElementById("cert-owner-view").textContent = o;
+        document.getElementById("cert-project-view").textContent = p;
+        document.getElementById("cert-scope-view").textContent = s;
+        document.getElementById("cert-id-view").textContent = id;
+        document.getElementById("cert-date-view").textContent = dt;
+        saveJSON(KEYS.license, { o, p, s, id, dt });
+      }
+      function initLicense() {
+        const sv = loadJSON(KEYS.license, null);
+        document.getElementById("lic-id").value = sv?.id || genLicId();
+        document.getElementById("lic-date").value = sv?.dt || new Date().toISOString().slice(0, 10);
+        if (sv?.o) document.getElementById("lic-owner").value = sv.o;
+        if (sv?.p) document.getElementById("lic-project").value = sv.p;
+        if (sv?.s) document.getElementById("lic-scope").value = sv.s;
+        syncLicense();
+      }
+      ["lic-owner","lic-project","lic-scope"].forEach(id => document.getElementById(id).addEventListener("input", syncLicense));
+      document.getElementById("btn-regen-lic").addEventListener("click", () => {
+        document.getElementById("lic-id").value = genLicId();
+        document.getElementById("lic-date").value = new Date().toISOString().slice(0, 10);
+        syncLicense();
+      });
+      const licText = () => [
+        "شهادة رخصة تجارية — استوديو صَوتك (Sawtak Studio)",
+        "================================================",
+        `رقم الرخصة: ${document.getElementById("lic-id").value}`,
+        `التاريخ: ${document.getElementById("lic-date").value}`,
+        `المالك: ${document.getElementById("lic-owner").value}`,
+        `المشروع: ${document.getElementById("lic-project").value}`,
+        `النطاق: ${document.getElementById("lic-scope").value}`,
+        "الحالة: سارية ونشطة للاستخدام التجاري في الخطابات والموسيقى بدون خصم كريدت."
+      ].join("\n");
+      document.getElementById("btn-copy-lic").addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(licText()); toast("تم نسخ نص الرخصة", "ok"); } catch { toast("استخدم زر التحميل", "err"); }
+      });
+      document.getElementById("btn-download-lic").addEventListener("click", () => {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([licText()], { type: "text/plain;charset=utf-8" }));
+        a.download = `${document.getElementById("lic-id").value}.txt`;
+        a.click();
+        toast("تم تحميل شهادة الرخصة", "ok");
+      });
+
+      // ============================================================
+      // SETTINGS MODAL
+      // ============================================================
+      const sModal = document.getElementById("settings-modal");
+      const openSettings = () => {
+        document.getElementById("engine-mode").value = settings.engineMode || "browser";
+        document.getElementById("api-endpoint").value = settings.apiEndpoint || "";
+        document.getElementById("custom-api-box").classList.toggle("hidden", settings.engineMode !== "custom_api");
+        sModal.classList.remove("hidden");
+      };
+      document.getElementById("btn-open-settings").addEventListener("click", openSettings);
+      document.getElementById("btn-mobile-settings").addEventListener("click", openSettings);
+      document.getElementById("btn-engine-link").addEventListener("click", openSettings);
+      document.getElementById("btn-close-settings").addEventListener("click", () => sModal.classList.add("hidden"));
+      document.getElementById("engine-mode").addEventListener("change", e => {
+        document.getElementById("custom-api-box").classList.toggle("hidden", e.target.value !== "custom_api");
+      });
+      document.getElementById("btn-save-settings").addEventListener("click", () => {
+        settings.engineMode = document.getElementById("engine-mode").value;
+        settings.apiEndpoint = document.getElementById("api-endpoint").value.trim();
+        saveJSON(KEYS.settings, settings);
+        document.getElementById("engine-label").textContent = settings.engineMode === "custom_api" ? "خادم خاص مربوط" : "المحرك المحلي نشط";
+        sModal.classList.add("hidden");
+        toast("تم حفظ الإعدادات", "ok");
+      });
+      document.getElementById("btn-update-pin").addEventListener("click", async () => {
+        const p = document.getElementById("new-pin-input").value.trim();
+        if (p.length < 4) return toast("أدخل 4 أرقام أو أحرف على الأقل", "err");
+        localStorage.setItem(KEYS.pinHash, await sha256(p));
+        document.getElementById("new-pin-input").value = "";
+        toast("تم تحديث رمز الدخول بنجاح", "ok");
+      });
+
+      // ============================================================
+      // BOOTSTRAP
+      // ============================================================
+      const savedTheme = localStorage.getItem(KEYS.theme) || "dark";
+      document.documentElement.setAttribute("data-theme", savedTheme);
+      populateVoiceSelect();
+      renderHistory();
+      renderLibrary();
+      renderMusic();
+      initLicense();
+      runDesign();
+      updateSavedBadge();
+      drawIdleWave();
+      if (settings.engineMode === "custom_api") document.getElementById("engine-label").textContent = "خادم خاص مربوط";
+
+      // Force owner-only setup or unlock on entry
+      if (localStorage.getItem(KEYS.pinHash)) showAuthOverlay("unlock");
+      else showAuthOverlay("setup");
+    })();
+  </script>
+</body>
+</html>
